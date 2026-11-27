@@ -206,7 +206,9 @@ body {
   bottom: 6px;
   padding: 2px 4px;
   border-radius: var(--radius-sm);
+  /* Küçük resim üstünde: her temada koyu zemin, açık yazı */
   background: rgba(15, 15, 15, 0.9);
+  color: #F1F1F1;
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -378,7 +380,7 @@ body {
 }
 
 .dialog::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--backdrop);
 }
 
 @keyframes dialog-in {

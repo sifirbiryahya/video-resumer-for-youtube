@@ -208,5 +208,53 @@
   "closeToast": {
     "message": "Dismiss",
     "description": "Toast close button"
+  },
+  "backupLabel": {
+    "message": "Backup",
+    "description": "Backup section label"
+  },
+  "exportButton": {
+    "message": "Export",
+    "description": "Downloads saved positions and settings as a .json file"
+  },
+  "importButton": {
+    "message": "Import",
+    "description": "Loads a .json backup file"
+  },
+  "exportDone": {
+    "message": "Exported $COUNT$ entries.",
+    "description": "Shown after export",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "importResult": {
+    "message": "$ADDED$ added, $UPDATED$ updated.",
+    "description": "Shown after import",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "updated": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "importSettingsRestored": {
+    "message": "Settings were restored too.",
+    "description": "Appended after import result when settings were restored"
+  },
+  "importError": {
+    "message": "This file isn't a valid Video Resumer backup. Nothing was changed.",
+    "description": "Import error"
+  },
+  "backupFilePrefix": {
+    "message": "video-resumer-backup",
+    "description": "Backup file name prefix (date is appended)"
   }
 }

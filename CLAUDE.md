@@ -10,6 +10,9 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
     ama yalnızca adres `/watch` olduğunda iş yapar (`yt-navigate-finish` ile sayfa geçişleri izlenir).
 - İzinler sadece: `storage`, `alarms` ve `host_permissions: ["https://www.youtube.com/*"]`. Başka izin ekleme.
 - Konsol log'ları `[Video Resumer]` ön ekiyle yazılır.
+  - `VR.log` normal log'dur, varsayılan kapalı; `storage.js` → `VERBOSE_LOGS = true` ile açılır.
+  - `VR.warn` / `VR.error` her zaman görünür (bağlam geçersiz, video bulunamadı, storage hatası).
+  - Commit'te `DEBUG = false` ve `VERBOSE_LOGS = false` kalır.
 - Kod yorumları kısa ve Türkçe.
 
 ## Veri
@@ -46,6 +49,14 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
 - Popup'taki "X gün sonra silinir" ve alt bilgi aynı `expireDays` değerini kullanır, 30 sabit yazılmaz.
 - `storage.js` başındaki `DEBUG` true iken süre 1 dakika, alarm dakikada bir. **Commit'te `DEBUG = false` kalır.**
 
+## Yedekleme
+
+- Ayarlar sayfasında "Dışa aktar" / "İçe aktar". Biçim:
+  `{ "app": "video-resumer", "version": 1, "exportedAt": "<ISO>", "settings": {...}, "videos": {...} }`.
+- `parseBackup()` dosyayı yan etkisiz doğrular. Tek bir kayıt ya da ayar bozuksa tüm dosya reddedilir, hiçbir şey yazılmaz.
+- `importBackup()` birleştirir: yeni video eklenir, iki tarafta varsa `updatedAt`'i yeni olan kalır.
+  Geçerli ayarlar da geri yüklenir.
+
 ## Devam ettirme
 
 - Kayıtlı video açılınca (`autoResume` açıksa) kayıtlı saniyeye atlanır ve oynatıcının sol altında 5 sn'lik bildirim çıkar.
@@ -77,6 +88,9 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
   - `screen-4-resume-toast` — video sayfasındaki "devam et" bildirimi
 - Tasarımda "Kaldığım Yer" yazan yerler yeni isimle (i18n'den gelen extension adı) değiştirilir.
 - Vurgu rengi `#FF0000`, arka plan `#0F0F0F`, font Inter. Popup 380×600 px.
+- Popup ve ayarlar sayfası `prefers-color-scheme`'e uyar: koyu tema tasarımdaki hal,
+  açık tema `common/theme.css` içindeki `@media (prefers-color-scheme: light)` değişkenleri.
+  Renkler hep CSS değişkenlerinden gelir. YouTube'daki bildirim (`content.css`) her zaman koyu kalır.
 - Gradient, gölge, blur ve emoji yok (DESIGN.md'ye bakın).
 - Dışarıdan hiçbir şey yüklenmez: Tailwind CDN, Google Fonts, Material Symbols yok.
   Stitch HTML'i düz CSS'e çevrilir, renkler CSS değişkenlerinde; Inter `fonts/` içinden,
@@ -100,7 +114,18 @@ fonts/InterVariable.woff2, LICENSE.txt      # Inter (OFL), paket içinden yükle
 _locales/en/messages.json
 _locales/tr/messages.json
 design/              # sadece referans, pakete girmez
+PRIVACY.md           # gizlilik açıklaması (tr + en), pakete girmez
+pack.ps1             # mağaza ZIP'ini dist/ altına üretir, pakete girmez
+dist/                # ZIP çıktısı (git dışı)
 ```
+
+## Paketleme (Chrome Web Store)
+
+- `powershell -ExecutionPolicy Bypass -File pack.ps1` → `dist/video-resumer-<version>.zip`.
+- Script izin listesiyle çalışır: sadece eklenti dosyaları pakete girer. Yeni bir eklenti dosyası/klasörü
+  eklenirse `pack.ps1` içindeki `$include` listesine de eklenmeli.
+- Yollar `/` ile yazılır (`Compress-Archive` kullanılmaz). Sürüm `manifest.json`'dan okunur.
+- `pack.ps1` UTF-8 BOM ile kaydedilir (Windows PowerShell 5.1 Türkçe karakterleri bozmasın diye).
 
 ## Çalışma şekli
 

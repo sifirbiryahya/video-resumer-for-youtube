@@ -169,3 +169,58 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Yedekleme: sayfanın altında, üst çizgiyle ayrılır */
+.group--backup {
+  margin-top: auto;
+  padding-top: var(--gap-md);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.backup-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-sm);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  transition: background-color var(--transition);
+}
+
+.btn-secondary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-3);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.backup-status {
+  min-height: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.backup-status--error {
+  color: var(--error);
+}

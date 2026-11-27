@@ -321,7 +321,7 @@
     } else if (tries < FIND_MAX_TRIES) {
       findTimer = setTimeout(() => findVideo(id, hasTimeParam, tries + 1), FIND_RETRY_MS);
     } else {
-      VR.log("video elementi bulunamadı");
+      VR.warn("video elementi bulunamadı");
     }
   }
 

@@ -208,5 +208,53 @@
   "closeToast": {
     "message": "Bildirimi kapat",
     "description": "Bildirim kapatma butonu"
+  },
+  "backupLabel": {
+    "message": "Yedekleme",
+    "description": "Yedekleme bölüm etiketi"
+  },
+  "exportButton": {
+    "message": "Dışa aktar",
+    "description": "Kayıtları ve ayarları .json dosyası olarak indirir"
+  },
+  "importButton": {
+    "message": "İçe aktar",
+    "description": ".json yedek dosyası yükler"
+  },
+  "exportDone": {
+    "message": "$COUNT$ kayıt dışa aktarıldı.",
+    "description": "Dışa aktarma sonrası",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "importResult": {
+    "message": "$ADDED$ kayıt eklendi, $UPDATED$ kayıt güncellendi.",
+    "description": "İçe aktarma sonrası",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "updated": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "importSettingsRestored": {
+    "message": "Ayarlar da geri yüklendi.",
+    "description": "Ayarlar da yüklendiyse sonuca eklenir"
+  },
+  "importError": {
+    "message": "Bu dosya geçerli bir yedek değil. Hiçbir şey değiştirilmedi.",
+    "description": "İçe aktarma hatası"
+  },
+  "backupFilePrefix": {
+    "message": "video-resumer-yedek",
+    "description": "Yedek dosya adı öneki (sonuna tarih eklenir)"
   }
 }
