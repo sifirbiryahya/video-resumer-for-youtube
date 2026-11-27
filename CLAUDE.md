@@ -52,6 +52,8 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
 - Atlanmaz: URL'de `t=` varsa, YouTube zaten 5 sn'den ileri sardıysa. Reklam bitene kadar beklenir.
   Oynatılan medyanın süresi kayıttaki süreyle (±2 sn) eşleşmeden atlanmaz; böylece reklam veya eski video sarılmaz.
 - "Baştan başla" videoyu 0'a alır ve kaydı siler.
+- Popup'tan açılan link: `autoResume` açıksa `t=` eklenmez (atlama ve bildirim content.js'ten gelir),
+  kapalıysa `&t=<saniye>s` ile açılır.
 - Bildirim DOM'u `createElement`/`createElementNS` ile kurulur; YouTube Trusted Types kullandığı için `innerHTML` yok.
 - Türkçe ayrılma eki ("12:34'ten") son okunan sayıya göre seçilir; ekler `timeSuffix*` mesajlarında durur.
 

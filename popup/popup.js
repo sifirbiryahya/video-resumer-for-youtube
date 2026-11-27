@@ -1,7 +1,11 @@
 // Kayıtlı videolar listesi, arama ve silme
 // (formatTime, getExpireMs vb. storage.js'ten, applyI18n common/i18n.js'ten)
 const THUMB_URL = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-const WATCH_URL = (id, time) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${time}s`;
+// Kendisi atla açıksa t= eklenmez: content.js atlar, bildirim ve "Baştan başla" çalışır
+const WATCH_URL = (id, time, autoResume) => {
+  const url = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+  return autoResume ? url : `${url}&t=${time}s`;
+};
 
 const msg = (key, subs) => chrome.i18n.getMessage(key, subs);
 const lang = chrome.i18n.getUILanguage();
@@ -27,6 +31,8 @@ els.settingsBtn.addEventListener("click", () => chrome.runtime.openOptionsPage()
 let entries = [];
 // Ayarlardan gelen silinme süresi (ms)
 let expireMs = getExpireMs(DEFAULT_SETTINGS);
+// Ayarlardan gelen "kendisi atla"
+let autoResume = DEFAULT_SETTINGS.autoResume;
 
 // updatedAt + silinme süresine göre kalan gün yazısı
 function expiresText(updatedAt) {
@@ -80,6 +86,7 @@ async function render() {
   await cleanup();
   const [videos, settings] = await Promise.all([getAll(), getSettings()]);
   expireMs = getExpireMs(settings);
+  autoResume = settings.autoResume;
   els.footerNote.textContent = msg("footerNote", [String(settings.expireDays)]);
 
   entries = Object.entries(videos)
@@ -95,7 +102,7 @@ async function render() {
 
 function openVideo(id) {
   const entry = entries.find((e) => e.id === id);
-  if (entry) chrome.tabs.create({ url: WATCH_URL(entry.id, entry.time) });
+  if (entry) chrome.tabs.create({ url: WATCH_URL(entry.id, entry.time, autoResume) });
 }
 
 // Satır tıklama ve sil butonu
