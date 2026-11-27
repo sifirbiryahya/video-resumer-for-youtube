@@ -32,7 +32,10 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
 ```
 
 - `time` ve `duration` saniye, `updatedAt` milisaniye (`Date.now()`).
-- Ayarlar ayrı `settings` anahtarında: `{ "expireDays": 30 }` (varsayılanlar `storage.js` → `DEFAULT_SETTINGS`).
+- Ayarlar ayrı `settings` anahtarında (varsayılanlar `storage.js` → `DEFAULT_SETTINGS`):
+  `{ "expireDays": 30, "autoResume": true, "minWatchSec": 30, "deleteOnFinish": true }`.
+  Seçenekler: `expireDays` 7/30/90, `minWatchSec` 15/30/60. Ayarlar sayfası `options/`.
+  content.js ayarları `chrome.storage.onChanged` ile canlı okur; kodda sabit 30 sn / gün yazılmaz.
 - Storage erişimi `storage.js` üzerinden yapılır (content script, popup ve background ortak kullanır).
 
 ## Otomatik silme
@@ -43,6 +46,15 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
 - Popup'taki "X gün sonra silinir" ve alt bilgi aynı `expireDays` değerini kullanır, 30 sabit yazılmaz.
 - `storage.js` başındaki `DEBUG` true iken süre 1 dakika, alarm dakikada bir. **Commit'te `DEBUG = false` kalır.**
 
+## Devam ettirme
+
+- Kayıtlı video açılınca (`autoResume` açıksa) kayıtlı saniyeye atlanır ve oynatıcının sol altında 5 sn'lik bildirim çıkar.
+- Atlanmaz: URL'de `t=` varsa, YouTube zaten 5 sn'den ileri sardıysa. Reklam bitene kadar beklenir.
+  Oynatılan medyanın süresi kayıttaki süreyle (±2 sn) eşleşmeden atlanmaz; böylece reklam veya eski video sarılmaz.
+- "Baştan başla" videoyu 0'a alır ve kaydı siler.
+- Bildirim DOM'u `createElement`/`createElementNS` ile kurulur; YouTube Trusted Types kullandığı için `innerHTML` yok.
+- Türkçe ayrılma eki ("12:34'ten") son okunan sayıya göre seçilir; ekler `timeSuffix*` mesajlarında durur.
+
 ## Dil desteği (i18n)
 
 - İki dil: Türkçe ve İngilizce. Chrome `_locales` sistemi kullanılır:
@@ -51,7 +63,7 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
   - Manifest'te `__MSG_anahtar__`.
   - JS'de `chrome.i18n.getMessage("anahtar")`.
   - HTML'de `data-i18n="anahtar"` (metin) ve `data-i18n-title`, `data-i18n-placeholder`, `data-i18n-aria-label` (öznitelik);
-    popup.js açılışta bunları doldurur.
+    `common/i18n.js` → `applyI18n()` bunları doldurur (popup ve ayarlar sayfası).
 - Kodun içine sabit kullanıcı metni yazılmaz. Yeni metin = iki dosyaya da yeni anahtar.
 
 ## Tasarım
@@ -77,9 +89,10 @@ background.js        # service worker (alarms, temizlik işleri)
 content.js           # youtube.com/watch üzerinde çalışan script
 content.css          # sayfaya eklenen toast vb. stiller
 storage.js           # chrome.storage.local yardımcıları
-popup/popup.html
-popup/popup.css
-popup/popup.js
+popup/popup.html, popup.css, popup.js
+options/options.html, options.css, options.js  # ayarlar sayfası (options_ui, sekmede açılır)
+common/theme.css     # popup ve ayarların ortak font, renk değişkenleri, reset
+common/i18n.js       # applyI18n()
 icons/icon16.png, icon48.png, icon128.png   # kullanıcı sağlar, Claude çizmez
 fonts/InterVariable.woff2, LICENSE.txt      # Inter (OFL), paket içinden yüklenir
 _locales/en/messages.json

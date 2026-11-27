@@ -1,0 +1,108 @@
+/* Popup ve ayarlar sayfasının ortak temeli (design/DESIGN.md) */
+
+/* Inter paket içinden yüklenir */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --accent: #FF0000;
+  --on-accent: #140000;
+  --bg: #0F0F0F;
+  --surface: #181818;
+  --surface-2: #212121;
+  --surface-3: #272727;
+  --surface-4: #303030;
+  --text: #F1F1F1;
+  --text-muted: #AAAAAA;
+  --outline-variant: #272727;
+  --error: #FF6B63;
+  --on-error: #3B0002;
+
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 12px;
+  --gap-lg: 16px;
+  --gap-xl: 20px;
+  --page-margin: 16px;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --transition: 120ms ease-out;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+  fill: currentColor;
+}
+
+/* İnce koyu scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--surface-4); }
+
+/* Başlıktaki ikon butonu (ayarlar / geri) */
+.btn-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.btn-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-icon:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.btn-icon:focus-visible {
+  outline: 2px solid var(--accent);
+}

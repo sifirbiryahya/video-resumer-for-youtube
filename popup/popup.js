@@ -1,4 +1,5 @@
-// Kayıtlı videolar listesi, arama ve silme (DAY_MS, getExpireMs vb. storage.js'ten)
+// Kayıtlı videolar listesi, arama ve silme
+// (formatTime, getExpireMs vb. storage.js'ten, applyI18n common/i18n.js'ten)
 const THUMB_URL = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const WATCH_URL = (id, time) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${time}s`;
 
@@ -16,41 +17,16 @@ const els = {
   template: document.getElementById("row-template"),
   dialog: document.getElementById("confirm-dialog"),
   confirmText: document.getElementById("confirm-text"),
-  footerNote: document.getElementById("footer-note")
+  footerNote: document.getElementById("footer-note"),
+  settingsBtn: document.getElementById("settings-btn")
 };
+
+els.settingsBtn.addEventListener("click", () => chrome.runtime.openOptionsPage());
 
 // Sıralı kayıtlar: [{ id, title, channel, time, duration, updatedAt }]
 let entries = [];
 // Ayarlardan gelen silinme süresi (ms)
 let expireMs = getExpireMs(DEFAULT_SETTINGS);
-
-// data-i18n özniteliklerini messages.json'dan doldur
-function applyI18n(root = document) {
-  root.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = msg(el.dataset.i18n);
-  });
-
-  // [veri özniteliği, hedef öznitelik]
-  const attrs = [
-    ["data-i18n-title", "title"],
-    ["data-i18n-placeholder", "placeholder"],
-    ["data-i18n-aria-label", "aria-label"]
-  ];
-  for (const [dataAttr, attr] of attrs) {
-    root.querySelectorAll(`[${dataAttr}]`).forEach((el) => {
-      el.setAttribute(attr, msg(el.getAttribute(dataAttr)));
-    });
-  }
-}
-
-// 125 -> "02:05", 3725 -> "1:02:05"
-function formatTime(totalSeconds) {
-  const s = Math.max(0, Math.floor(totalSeconds || 0));
-  const h = Math.floor(s / 3600);
-  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-  const ss = String(s % 60).padStart(2, "0");
-  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
-}
 
 // updatedAt + silinme süresine göre kalan gün yazısı
 function expiresText(updatedAt) {
@@ -164,6 +140,6 @@ els.dialog.addEventListener("close", async () => {
   await render();
 });
 
-document.documentElement.lang = lang;
+
 applyI18n();
 render();

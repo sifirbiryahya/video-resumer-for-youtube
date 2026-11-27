@@ -14,12 +14,22 @@
   "savedCountOne": {
     "message": "$COUNT$ video kayıtlı",
     "description": "Başlıktaki sayaç, tekil",
-    "placeholders": { "count": { "content": "$1", "example": "1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
   },
   "savedCountOther": {
     "message": "$COUNT$ video kayıtlı",
     "description": "Başlıktaki sayaç, çoğul",
-    "placeholders": { "count": { "content": "$1", "example": "5" } }
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
   },
   "searchPlaceholder": {
     "message": "Başlık veya kanal ara",
@@ -54,7 +64,12 @@
   "expiresInDays": {
     "message": "$DAYS$ gün sonra silinir",
     "description": "Otomatik silinmeye kalan gün",
-    "placeholders": { "days": { "content": "$1", "example": "29" } }
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "29"
+      }
+    }
   },
   "expiresInOneDay": {
     "message": "1 gün sonra silinir",
@@ -79,7 +94,12 @@
   "footerNote": {
     "message": "$DAYS$ gün dokunulmayan kayıt otomatik silinir",
     "description": "Alt bilgi notu",
-    "placeholders": { "days": { "content": "$1", "example": "30" } }
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
   },
   "confirmTitle": {
     "message": "Tüm kayıtlar silinsin mi?",
@@ -88,7 +108,12 @@
   "confirmText": {
     "message": "$COUNT$ videonun kaldığınız yer bilgisi kalıcı olarak silinecek. Bu işlem geri alınamaz.",
     "description": "Hepsini sil onay metni",
-    "placeholders": { "count": { "content": "$1", "example": "5" } }
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
   },
   "confirmCancel": {
     "message": "Vazgeç",
@@ -97,5 +122,91 @@
   "confirmDelete": {
     "message": "Hepsini sil",
     "description": "Onay butonu"
+  },
+  "openSettings": {
+    "message": "Ayarlar",
+    "description": "Ayarlar sayfasını açar"
+  },
+  "settingsTitle": {
+    "message": "Ayarlar",
+    "description": "Ayarlar sayfası başlığı"
+  },
+  "back": {
+    "message": "Geri dön",
+    "description": "Ayarlar sayfasındaki geri butonu (sekmeyi kapatır)"
+  },
+  "expireLabel": {
+    "message": "Otomatik silme süresi",
+    "description": "Otomatik silme süresi etiketi"
+  },
+  "dayOption": {
+    "message": "$N$ gün",
+    "description": "Gün seçeneği",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "autoResumeLabel": {
+    "message": "Kaldığın yere kendisi atla",
+    "description": "Otomatik devam anahtarı"
+  },
+  "deleteOnFinishLabel": {
+    "message": "Video bitince kaydı sil",
+    "description": "Bitince sil anahtarı"
+  },
+  "minWatchLabel": {
+    "message": "Minimum izleme süresi",
+    "description": "Minimum izleme süresi etiketi"
+  },
+  "secOption": {
+    "message": "$N$ sn",
+    "description": "Saniye seçeneği",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "resumeTitle": {
+    "message": "$TIME$$SUFFIX$ devam ediliyor",
+    "description": "Bildirim başlığı: 12:34 + ayrılma eki",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12:34"
+      },
+      "suffix": {
+        "content": "$2",
+        "example": "'ten"
+      }
+    }
+  },
+  "timeSuffixDen": {
+    "message": "'den",
+    "description": "Ayrılma eki (bir, iki, yedi, sekiz, yirmi, elli)"
+  },
+  "timeSuffixDan": {
+    "message": "'dan",
+    "description": "Ayrılma eki (altı, dokuz, on, otuz)"
+  },
+  "timeSuffixTen": {
+    "message": "'ten",
+    "description": "Ayrılma eki (üç, dört, beş)"
+  },
+  "timeSuffixTan": {
+    "message": "'tan",
+    "description": "Ayrılma eki (kırk, altmış)"
+  },
+  "restartButton": {
+    "message": "Baştan başla",
+    "description": "Bildirim butonu: başa alır ve kaydı siler"
+  },
+  "closeToast": {
+    "message": "Bildirimi kapat",
+    "description": "Bildirim kapatma butonu"
   }
 }

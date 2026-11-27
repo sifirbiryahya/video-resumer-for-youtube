@@ -1,4 +1,4 @@
-// YouTube sayfasında çalışır; /watch sayfasındaki videonun konumunu kaydeder
+// YouTube sayfasında çalışır; /watch sayfasındaki videonun konumunu kaydeder ve kaldığı yerden açar
 (() => {
   // YouTube'a ait seçiciler (tek yer)
   const SELECTORS = {
@@ -17,11 +17,22 @@
   };
 
   const SAVE_INTERVAL_MS = 10000;
-  const MIN_WATCH_SEC = 30;
   const FINISHED_RATIO = 0.95;
   const FIND_RETRY_MS = 500;
   const FIND_MAX_TRIES = 20;
   const DELETED = -1;
+  const YT_RESUMED_SEC = 5; // YouTube bundan ileri sardıysa karışma
+  const DURATION_TOLERANCE_SEC = 2; // kayıttaki süre ile oynatılan medya eşleşmeli
+  const TOAST_MS = 5000;
+
+  // Ayarlar (minWatchSec, deleteOnFinish, autoResume); canlı güncellenir
+  let settings = { ...DEFAULT_SETTINGS };
+  const settingsReady = getSettings().then((s) => (settings = s));
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes[VR.SETTINGS_KEY]) {
+      settings = { ...DEFAULT_SETTINGS, ...changes[VR.SETTINGS_KEY].newValue };
+    }
+  });
 
   // Takip edilen video; kayıt sırasında URL değil bu değerler kullanılır
   const state = {
@@ -33,7 +44,8 @@
     lastSaveAt: 0,
     lastSavedTime: null,
     ready: false, // element bu videoyu yükledi mi
-    loadedSinceNav: false // son geçişten beri yeni kaynak yüklendi mi
+    loadedSinceNav: false, // son geçişten beri yeni kaynak yüklendi mi
+    resume: null // bekleyen atlama: { time, duration }
   };
   let findTimer = null;
 
@@ -61,21 +73,23 @@
     state.meta.channel = firstText(SELECTORS.channel) || state.meta.channel;
   }
 
+  // ---------- Kaydetme ----------
+
   function persist() {
     const { id, time, duration } = state;
     if (!id || time == null || isAdShowing()) return;
     if (!Number.isFinite(duration) || duration <= 0) return; // canlı yayın vb.
     state.lastSaveAt = Date.now();
 
-    // Bitmiş video: kaydı sil
-    if (time / duration >= FINISHED_RATIO) {
+    // Bitmiş video: ayar açıksa kaydı sil
+    if (settings.deleteOnFinish && time / duration >= FINISHED_RATIO) {
       if (state.lastSavedTime === DELETED) return;
       state.lastSavedTime = DELETED;
       deleteVideo(id).then((ok) => ok && VR.log("silindi:", id));
       return;
     }
 
-    if (time < MIN_WATCH_SEC) return;
+    if (time < settings.minWatchSec) return;
 
     const seconds = Math.floor(time);
     if (seconds === state.lastSavedTime) return;
@@ -89,8 +103,167 @@
     }).then((ok) => ok && VR.log("kaydedildi:", id, seconds));
   }
 
+  // ---------- Devam ettirme ----------
+
+  // Kayıt varsa ve ayar açıksa atlamayı beklemeye al
+  async function prepareResume(id, hasTimeParam) {
+    await settingsReady;
+    if (!settings.autoResume || hasTimeParam) return;
+    const rec = await getVideo(id);
+    if (state.id !== id || !rec || !(rec.time > 0)) return;
+    if (rec.duration > 0 && rec.time / rec.duration >= FINISHED_RATIO) return;
+    state.resume = { time: rec.time, duration: rec.duration };
+    tryResume();
+  }
+
+  // Reklam yoksa ve doğru medya yüklendiyse kayıtlı saniyeye atla
+  function tryResume() {
+    const target = state.resume;
+    if (!target || !state.ready || isAdShowing()) return;
+
+    const el = state.el;
+    if (el.readyState < 1 || !Number.isFinite(el.duration) || el.duration <= 0) return;
+    // Süre tutmuyorsa henüz başka medya (reklam/eski video) oynuyor: bekle
+    if (target.duration > 0 && Math.abs(el.duration - target.duration) > DURATION_TOLERANCE_SEC) return;
+
+    state.resume = null;
+    if (el.currentTime > YT_RESUMED_SEC) {
+      VR.log("YouTube zaten ileri sardı, atlanmadı:", state.id);
+      return;
+    }
+
+    el.currentTime = target.time;
+    VR.log("devam:", state.id, target.time);
+    showToast(target.time);
+  }
+
+  // "Baştan başla": başa al ve kaydı sil
+  function restart() {
+    const { id, el } = state;
+    hideToast();
+    if (!id || !el) return;
+    el.currentTime = 0;
+    state.time = 0;
+    state.lastSavedTime = null;
+    deleteVideo(id).then((ok) => ok && VR.log("baştan başlandı, silindi:", id));
+  }
+
+  // ---------- Bildirim (design/screen-4-resume-toast) ----------
+
+  let toast = null;
+  let toastTimer = null;
+
+  // Türkçe ayrılma eki: son okunan sayının son kelimesine göre mesaj anahtarı
+  // (1 bir→'den, 3 üç→'ten, 6 altı→'dan, 40 kırk→'tan ...)
+  const SUFFIX_BY_UNIT = ["", "Den", "Den", "Ten", "Ten", "Ten", "Dan", "Den", "Den", "Dan"];
+  const SUFFIX_BY_TENS = ["", "Dan", "Den", "Dan", "Tan", "Den", "Tan", "Ten", "Den", "Dan"];
+
+  function timeSuffix(totalSeconds) {
+    const s = Math.floor(totalSeconds);
+    const n = [s % 60, Math.floor(s / 60) % 60, Math.floor(s / 3600)].find((p) => p > 0) || 0;
+    const key = n % 10 ? SUFFIX_BY_UNIT[n % 10] : SUFFIX_BY_TENS[Math.floor(n / 10) % 10];
+    return key ? chrome.i18n.getMessage(`timeSuffix${key}`) : "";
+  }
+
+  function h(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // innerHTML yok (YouTube Trusted Types kullanıyor)
+  function svg(viewBox, paths, size) {
+    const NS = "http://www.w3.org/2000/svg";
+    const root = document.createElementNS(NS, "svg");
+    root.setAttribute("viewBox", viewBox);
+    root.setAttribute("width", size);
+    root.setAttribute("height", size);
+    root.setAttribute("aria-hidden", "true");
+    for (const [d, fill] of paths) {
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      if (fill) path.setAttribute("fill", fill);
+      root.appendChild(path);
+    }
+    return root;
+  }
+
+  function buildToast(seconds) {
+    const root = h("div", "vr-toast");
+    root.setAttribute("role", "status");
+    root.setAttribute("aria-live", "polite");
+    // Tıklama ve tuşlar oynatıcıya ulaşmasın (oynat/duraklat yapmasın)
+    ["click", "dblclick", "mousedown", "mouseup", "pointerdown", "pointerup", "keydown", "keyup"]
+      .forEach((type) => root.addEventListener(type, (e) => e.stopPropagation()));
+
+    const body = h("div", "vr-toast__body");
+
+    const logo = h("div", "vr-toast__logo");
+    logo.appendChild(svg("0 0 24 24", [
+      ["M6 4H18C18.5523 4 19 4.44772 19 5V20L12 16L5 20V5C5 4.44772 5.44772 4 6 4Z", "#140000"],
+      ["M10.25 8.25V12.75L14 10.5L10.25 8.25Z", "#FF0000"]
+    ], 18));
+
+    const text = h("div", "vr-toast__text");
+    const time = formatTime(seconds);
+    text.append(
+      h("p", "vr-toast__title", chrome.i18n.getMessage("resumeTitle", [time, timeSuffix(seconds)])),
+      h("p", "vr-toast__subtitle", chrome.i18n.getMessage("extName"))
+    );
+
+    const restartBtn = h("button", "vr-toast__restart", chrome.i18n.getMessage("restartButton"));
+    restartBtn.type = "button";
+    restartBtn.addEventListener("click", restart);
+
+    const closeBtn = h("button", "vr-toast__close");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", chrome.i18n.getMessage("closeToast"));
+    closeBtn.title = chrome.i18n.getMessage("closeToast");
+    closeBtn.appendChild(svg("0 -960 960 960", [
+      ["m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"]
+    ], 18));
+    closeBtn.addEventListener("click", () => hideToast());
+
+    body.append(logo, text, restartBtn, closeBtn);
+
+    const track = h("div", "vr-toast__track");
+    const bar = h("div", "vr-toast__bar");
+    bar.style.animationDuration = `${TOAST_MS}ms`;
+    track.appendChild(bar);
+
+    root.append(body, track);
+    return root;
+  }
+
+  function showToast(seconds) {
+    hideToast(true);
+    const player = document.querySelector(SELECTORS.player);
+    if (!player) return;
+    toast = buildToast(seconds);
+    player.appendChild(toast);
+    requestAnimationFrame(() => toast?.classList.add("vr-toast--visible"));
+    toastTimer = setTimeout(() => hideToast(), TOAST_MS);
+  }
+
+  function hideToast(immediate = false) {
+    clearTimeout(toastTimer);
+    const node = toast;
+    toast = null;
+    if (!node) return;
+    if (immediate) {
+      node.remove();
+      return;
+    }
+    node.classList.remove("vr-toast--visible");
+    setTimeout(() => node.remove(), 200);
+  }
+
+  // ---------- Video olayları ----------
+
   function onTimeUpdate() {
     if (!state.id || !state.ready || isAdShowing()) return;
+    tryResume();
     state.time = state.el.currentTime;
     state.duration = state.el.duration;
     readMeta();
@@ -101,70 +274,79 @@
   function onLoad() {
     state.loadedSinceNav = true;
     if (state.id) state.ready = true;
+    tryResume();
   }
 
   const MEDIA_EVENTS = [
     ["timeupdate", onTimeUpdate],
     ["pause", persist],
     ["loadstart", onLoad],
-    ["loadedmetadata", onLoad]
+    ["loadedmetadata", onLoad],
+    ["playing", tryResume]
   ];
 
-  function bind(id, el) {
-    if (state.id === id && state.el === el) return;
+  function bind(id, videoEl, hasTimeParam) {
+    if (state.id === id && state.el === videoEl) return;
 
-    const isNewElement = state.el !== el;
+    const isNewElement = state.el !== videoEl;
     if (isNewElement) {
       MEDIA_EVENTS.forEach(([type, fn]) => state.el?.removeEventListener(type, fn));
-      MEDIA_EVENTS.forEach(([type, fn]) => el.addEventListener(type, fn));
+      MEDIA_EVENTS.forEach(([type, fn]) => videoEl.addEventListener(type, fn));
     }
 
     Object.assign(state, {
       id,
-      el,
+      el: videoEl,
       time: null,
       duration: null,
       meta: { title: "", channel: "" },
       lastSaveAt: 0,
       lastSavedTime: null,
+      resume: null,
       // Aynı element yeniden kullanılıyorsa yeni kaynak yüklenene kadar bekle
       ready: isNewElement || state.loadedSinceNav
     });
     VR.log("takip ediliyor:", id);
 
+    prepareResume(id, hasTimeParam);
+
     // Kayıtlı videoya tekrar girildi: silinme sayacını sıfırla (time değişmez)
     touchVideo(id).then((ok) => ok && VR.log("yenilendi:", id));
   }
 
-  function findVideo(id, tries) {
-    const el = document.querySelector(SELECTORS.video);
-    if (el) {
-      bind(id, el);
+  function findVideo(id, hasTimeParam, tries) {
+    const videoEl = document.querySelector(SELECTORS.video);
+    if (videoEl) {
+      bind(id, videoEl, hasTimeParam);
     } else if (tries < FIND_MAX_TRIES) {
-      findTimer = setTimeout(() => findVideo(id, tries + 1), FIND_RETRY_MS);
+      findTimer = setTimeout(() => findVideo(id, hasTimeParam, tries + 1), FIND_RETRY_MS);
     } else {
       VR.log("video elementi bulunamadı");
     }
   }
 
-  // Video ID sadece burada URL'den okunur
+  // Video ID ve t= sadece burada, bağlanırken URL'den okunur
   function attach() {
     clearTimeout(findTimer);
     if (location.pathname !== "/watch") return;
-    const id = new URLSearchParams(location.search).get("v");
-    if (id) findVideo(id, 0);
+    const params = new URLSearchParams(location.search);
+    const id = params.get("v");
+    const hasTimeParam = params.has("t") || /[#&]t=/.test(location.hash);
+    if (id) findVideo(id, hasTimeParam, 0);
   }
 
   // Sayfa değişmeden önce eski videoyu kaydet ve takibi bırak
   function onNavigateStart() {
     clearTimeout(findTimer);
     persist();
+    hideToast(true);
     Object.assign(state, {
       id: null,
       time: null,
       duration: null,
       ready: false,
-      loadedSinceNav: false
+      loadedSinceNav: false,
+      resume: null
     });
   }
 

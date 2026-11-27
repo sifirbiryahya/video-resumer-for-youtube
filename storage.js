@@ -6,7 +6,15 @@ const DEBUG = false;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEBUG_EXPIRE_MS = 60 * 1000;
-const DEFAULT_SETTINGS = { expireDays: 30 };
+const DEFAULT_SETTINGS = {
+  expireDays: 30, // otomatik silme süresi (gün)
+  autoResume: true, // kayıtlı saniyeye kendisi atla
+  minWatchSec: 30, // bu konumdan önce kaydetme
+  deleteOnFinish: true // %95'i geçince kaydı sil
+};
+// Ayarlar sayfasındaki seçenekler
+const EXPIRE_DAY_OPTIONS = [7, 30, 90];
+const MIN_WATCH_OPTIONS = [15, 30, 60];
 
 const VR = {
   LOG_PREFIX: "[Video Resumer]",
@@ -96,6 +104,24 @@ function deleteVideo(id) {
 // Ayarlar (varsayılanlarla birleşik)
 function getSettings() {
   return storageSafely(readSettings, { ...DEFAULT_SETTINGS });
+}
+
+// Ayarların bir kısmını değiştirir; başarılıysa true
+function saveSettings(partial) {
+  return enqueueWrite(async () => {
+    const settings = { ...(await readSettings()), ...partial };
+    await chrome.storage.local.set({ [VR.SETTINGS_KEY]: settings });
+    return true;
+  });
+}
+
+// 125 -> "02:05", 3725 -> "1:02:05"
+function formatTime(totalSeconds) {
+  const s = Math.max(0, Math.floor(totalSeconds || 0));
+  const h = Math.floor(s / 3600);
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
 // Bir kaydın dokunulmadan kalabileceği süre (ms)

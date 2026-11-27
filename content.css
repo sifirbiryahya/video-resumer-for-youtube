@@ -1,1 +1,167 @@
-/* Sayfaya eklenecek öğelerin stilleri (devam et bildirimi vb.) */
+/* Devam bildirimi (design/screen-4-resume-toast). YouTube stilleri sızmasın diye değerler açık yazılı. */
+@font-face {
+  font-family: "VR Inter";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+#movie_player .vr-toast {
+  position: absolute;
+  left: 12px;
+  bottom: 64px; /* kontrol çubuğunun üstü */
+  z-index: 1000;
+  box-sizing: border-box;
+  /* Tasarım 360px; başlık kesilmesin diye içerik kadar büyüyebilir */
+  width: max-content;
+  min-width: min(360px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  border: 1px solid #272727;
+  border-radius: 12px;
+  background: rgba(33, 33, 33, 0.9);
+  color: #F1F1F1;
+  font-family: "VR Inter", "Inter", Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1), transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: auto;
+}
+
+#movie_player .vr-toast--visible {
+  opacity: 1;
+  transform: none;
+}
+
+#movie_player .vr-toast *,
+#movie_player .vr-toast *::before,
+#movie_player .vr-toast *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#movie_player .vr-toast__body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+#movie_player .vr-toast__logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #FF0000;
+}
+
+#movie_player .vr-toast svg {
+  display: block;
+}
+
+#movie_player .vr-toast__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#movie_player .vr-toast__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.1px;
+  font-variant-numeric: tabular-nums;
+  color: #F1F1F1;
+}
+
+#movie_player .vr-toast__subtitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #AAAAAA;
+}
+
+#movie_player .vr-toast button {
+  flex-shrink: 0;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 120ms ease-out, background-color 120ms ease-out;
+}
+
+#movie_player .vr-toast__restart {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255, 0, 0, 0.15);
+  color: #FF6B63;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+}
+
+#movie_player .vr-toast__restart:hover {
+  background: rgba(255, 0, 0, 0.25);
+}
+
+#movie_player .vr-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: transparent;
+  color: #AAAAAA;
+  fill: currentColor;
+}
+
+#movie_player .vr-toast__close svg {
+  fill: currentColor;
+}
+
+#movie_player .vr-toast__close:hover {
+  background: #272727;
+  color: #F1F1F1;
+}
+
+#movie_player .vr-toast button:focus-visible {
+  outline: 2px solid #FF0000;
+  outline-offset: 1px;
+}
+
+/* 5 sn'lik kalan süre çubuğu */
+#movie_player .vr-toast__track {
+  height: 4px;
+  background: #303030;
+}
+
+#movie_player .vr-toast__bar {
+  width: 100%;
+  height: 100%;
+  background: #FF0000;
+  animation-name: vr-toast-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes vr-toast-timer {
+  to { width: 0; }
+}

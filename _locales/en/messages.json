@@ -14,12 +14,22 @@
   "savedCountOne": {
     "message": "$COUNT$ video saved",
     "description": "Header counter, singular",
-    "placeholders": { "count": { "content": "$1", "example": "1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
   },
   "savedCountOther": {
     "message": "$COUNT$ videos saved",
     "description": "Header counter, plural",
-    "placeholders": { "count": { "content": "$1", "example": "5" } }
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
   },
   "searchPlaceholder": {
     "message": "Search title or channel",
@@ -54,7 +64,12 @@
   "expiresInDays": {
     "message": "Deleted in $DAYS$ days",
     "description": "Days until automatic deletion",
-    "placeholders": { "days": { "content": "$1", "example": "29" } }
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "29"
+      }
+    }
   },
   "expiresInOneDay": {
     "message": "Deleted in 1 day",
@@ -79,7 +94,12 @@
   "footerNote": {
     "message": "Entries untouched for $DAYS$ days are deleted automatically",
     "description": "Footer note",
-    "placeholders": { "days": { "content": "$1", "example": "30" } }
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
   },
   "confirmTitle": {
     "message": "Delete all entries?",
@@ -88,7 +108,12 @@
   "confirmText": {
     "message": "$COUNT$ saved positions will be permanently deleted. This can't be undone.",
     "description": "Delete-all confirmation text",
-    "placeholders": { "count": { "content": "$1", "example": "5" } }
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
   },
   "confirmCancel": {
     "message": "Cancel",
@@ -97,5 +122,91 @@
   "confirmDelete": {
     "message": "Delete all",
     "description": "Confirmation approve button"
+  },
+  "openSettings": {
+    "message": "Settings",
+    "description": "Opens the settings page"
+  },
+  "settingsTitle": {
+    "message": "Settings",
+    "description": "Settings page title"
+  },
+  "back": {
+    "message": "Back",
+    "description": "Back button on settings page (closes the tab)"
+  },
+  "expireLabel": {
+    "message": "Auto-delete after",
+    "description": "Auto-delete duration label"
+  },
+  "dayOption": {
+    "message": "$N$ days",
+    "description": "Day option",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "autoResumeLabel": {
+    "message": "Jump to where you left off",
+    "description": "Auto-resume switch"
+  },
+  "deleteOnFinishLabel": {
+    "message": "Delete entry when video ends",
+    "description": "Delete-on-finish switch"
+  },
+  "minWatchLabel": {
+    "message": "Minimum watch time",
+    "description": "Minimum watch time label"
+  },
+  "secOption": {
+    "message": "$N$ sec",
+    "description": "Seconds option",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "resumeTitle": {
+    "message": "Resuming from $TIME$",
+    "description": "Toast title; $SUFFIX$ is not used in English",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12:34"
+      },
+      "suffix": {
+        "content": "$2",
+        "example": "-"
+      }
+    }
+  },
+  "timeSuffixDen": {
+    "message": "-",
+    "description": "Turkish-only suffix, unused in English"
+  },
+  "timeSuffixDan": {
+    "message": "-",
+    "description": "Turkish-only suffix, unused in English"
+  },
+  "timeSuffixTen": {
+    "message": "-",
+    "description": "Turkish-only suffix, unused in English"
+  },
+  "timeSuffixTan": {
+    "message": "-",
+    "description": "Turkish-only suffix, unused in English"
+  },
+  "restartButton": {
+    "message": "Start over",
+    "description": "Toast button: back to 0 and delete entry"
+  },
+  "closeToast": {
+    "message": "Dismiss",
+    "description": "Toast close button"
   }
 }

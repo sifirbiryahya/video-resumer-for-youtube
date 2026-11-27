@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="settingsTitle"></title>
+  <link rel="stylesheet" href="../common/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Üst bar -->
+    <header class="header">
+      <button id="back-btn" class="btn-icon" type="button" data-i18n-title="back" data-i18n-aria-label="back">
+        <svg viewBox="0 -960 960 960" aria-hidden="true">
+          <path d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"/>
+        </svg>
+      </button>
+      <div class="header__text">
+        <h1 class="header__title" data-i18n="settingsTitle"></h1>
+        <p class="header__subtitle" data-i18n="extName"></p>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Otomatik silme süresi -->
+      <section class="group">
+        <span id="expire-label" class="group__label" data-i18n="expireLabel"></span>
+        <div id="expire-options" class="segmented" role="radiogroup" aria-labelledby="expire-label"></div>
+      </section>
+
+      <!-- Anahtarlar -->
+      <section class="group">
+        <label class="toggle-row">
+          <span class="toggle-row__label" data-i18n="autoResumeLabel"></span>
+          <button id="auto-resume" class="switch" type="button" role="switch" aria-checked="false">
+            <span class="switch__thumb"></span>
+          </button>
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-row__label" data-i18n="deleteOnFinishLabel"></span>
+          <button id="delete-on-finish" class="switch" type="button" role="switch" aria-checked="false">
+            <span class="switch__thumb"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- Minimum izleme süresi -->
+      <section class="group">
+        <span id="min-watch-label" class="group__label" data-i18n="minWatchLabel"></span>
+        <div id="min-watch-options" class="segmented" role="radiogroup" aria-labelledby="min-watch-label"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../storage.js"></script>
+  <script src="../common/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
