@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Video Resumer for YouTube",
+    "description": "Extension name"
+  },
+  "extShortName": {
+    "message": "Video Resumer",
+    "description": "Short extension name"
+  },
+  "extDescription": {
+    "message": "Remembers where you stopped watching YouTube videos and resumes from there.",
+    "description": "Extension description"
+  }
+}

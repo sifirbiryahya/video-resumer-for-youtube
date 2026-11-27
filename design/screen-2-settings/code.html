@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="tr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380, initial-scale=1.0">
+  <title>Kaldığım Yer — Ayarlar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#FF0000',
+        'youtube-bg': '#0F0F0F',
+        'dark-primary': '#FF0000',
+        'dark-on-primary': '#140000',
+        'dark-primary-container': '#FF0000',
+        'dark-on-primary-container': '#140000',
+        'dark-secondary': '#E0E0E0',
+        'dark-on-secondary': '#181818',
+        'dark-error': '#FF6B63',
+        'dark-on-error': '#3B0002',
+        'dark-background': '#0F0F0F',
+        'dark-on-background': '#F1F1F1',
+        'dark-surface': '#0F0F0F',
+        'dark-surface-container-low': '#181818',
+        'dark-surface-container': '#212121',
+        'dark-surface-container-high': '#272727',
+        'dark-surface-container-highest': '#303030',
+        'dark-on-surface': '#F1F1F1',
+        'dark-on-surface-variant': '#AAAAAA',
+        'dark-outline': '#717171',
+        'dark-outline-variant': '#272727',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased m-0 p-0">
+  <div class="w-full max-w-[380px] min-h-[884px] bg-dark-surface text-dark-on-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header (consistent shell height with Screen 1) -->
+    <header class="sticky top-0 z-10 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Geri dön" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Ayarlar</h1>
+          <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Kaldığım Yer</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Settings Content -->
+    <main class="flex-1 flex flex-col px-page-margin py-gutter-lg gap-gutter-lg">
+
+      <!-- Auto-delete after segmented control -->
+      <section class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Otomatik silme süresi</span>
+        <div role="radiogroup" aria-label="Otomatik silme süresi" class="segmented-group grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded bg-dark-surface-container-low border border-dark-outline-variant">
+          <button type="button" role="radio" aria-checked="false" class="seg-btn py-gutter-sm rounded-sm font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">7 gün</span>
+          </button>
+          <button type="button" role="radio" aria-checked="true" class="seg-btn py-gutter-sm rounded-sm bg-accent-orange text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">30 gün</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" class="seg-btn py-gutter-sm rounded-sm font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">90 gün</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Toggles -->
+      <section class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: toggle-label -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded bg-dark-surface-container-low border border-dark-outline-variant cursor-pointer hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Kaldığın yere kendisi atla</span>
+          <button type="button" role="switch" aria-checked="true" class="toggle-switch relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent-orange transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange">
+            <span class="toggle-thumb inline-block h-4 w-4 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+
+        <!-- COMPONENT: toggle-label -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded bg-dark-surface-container-low border border-dark-outline-variant cursor-pointer hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Video bitince kaydı sil</span>
+          <button type="button" role="switch" aria-checked="true" class="toggle-switch relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent-orange transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange">
+            <span class="toggle-thumb inline-block h-4 w-4 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- Minimum watch time segmented control -->
+      <section class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Minimum izleme süresi</span>
+        <div role="radiogroup" aria-label="Minimum izleme süresi" class="segmented-group grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded bg-dark-surface-container-low border border-dark-outline-variant">
+          <button type="button" role="radio" aria-checked="false" class="seg-btn py-gutter-sm rounded-sm font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">15 sn</span>
+          </button>
+          <button type="button" role="radio" aria-checked="true" class="seg-btn py-gutter-sm rounded-sm bg-accent-orange text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">30 sn</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" class="seg-btn py-gutter-sm rounded-sm font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">60 sn</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Export / Import Buttons -->
+      <section class="mt-auto pt-gutter-md border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Yedekleme</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">download</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dışa aktar</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">upload</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">İçe aktar</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.segmented-group').forEach(function (group) {
+        group.addEventListener('click', function (e) {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          group.querySelectorAll('.seg-btn').forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.classList.toggle('bg-accent-orange', active);
+            b.classList.toggle('text-dark-on-primary', active);
+            b.classList.toggle('text-dark-on-surface-variant', !active);
+          });
+        });
+      });
+
+      document.querySelectorAll('.toggle-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', next ? 'true' : 'false');
+          sw.classList.toggle('bg-accent-orange', next);
+          sw.classList.toggle('bg-dark-surface-container-highest', !next);
+          const thumb = sw.querySelector('.toggle-thumb');
+          if (thumb) {
+            thumb.classList.toggle('translate-x-4', next);
+            thumb.classList.toggle('translate-x-0.5', !next);
+            thumb.classList.toggle('bg-dark-on-primary', next);
+            thumb.classList.toggle('bg-dark-on-surface-variant', !next);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

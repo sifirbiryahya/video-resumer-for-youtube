@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="tr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=960, initial-scale=1.0">
+  <title>Kaldığım Yer — Devam Bildirimi (Toast)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#FF0000',
+        'youtube-bg': '#0F0F0F',
+        'dark-primary': '#FF0000',
+        'dark-on-primary': '#140000',
+        'dark-primary-container': '#FF0000',
+        'dark-on-primary-container': '#140000',
+        'dark-secondary': '#E0E0E0',
+        'dark-on-secondary': '#181818',
+        'dark-error': '#FF6B63',
+        'dark-on-error': '#3B0002',
+        'dark-background': '#0F0F0F',
+        'dark-on-background': '#F1F1F1',
+        'dark-surface': '#0F0F0F',
+        'dark-surface-container-low': '#181818',
+        'dark-surface-container': '#212121',
+        'dark-surface-container-high': '#272727',
+        'dark-surface-container-highest': '#303030',
+        'dark-on-surface': '#F1F1F1',
+        'dark-on-surface-variant': '#AAAAAA',
+        'dark-outline': '#717171',
+        'dark-outline-variant': '#272727',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased m-0 p-0">
+  <!-- 16:9 (960x540) Dark Video Player Placeholder -->
+  <div class="w-full max-w-[960px] min-h-[884px] bg-dark-surface text-dark-on-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Center Video Frame Placeholder -->
+    <main class="flex-1 flex items-center justify-center p-gutter-xl">
+      <div class="w-16 h-16 rounded-full bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-center" aria-hidden="true">
+        <span class="material-symbols-outlined text-[32px] text-dark-on-surface-variant">play_arrow</span>
+      </div>
+    </main>
+
+    <!-- Bottom Region: Toast above plain player controls -->
+    <div class="px-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Resume Toast (360px wide, bottom-left above controls) -->
+      <div id="resume-toast" role="status" aria-live="polite" class="w-[360px] max-w-full rounded-lg bg-dark-surface-container/90 border border-dark-outline-variant overflow-hidden">
+        <div class="p-gutter-md flex items-center gap-gutter-md">
+          <!-- Small red rounded-square extension logo -->
+          <div class="w-8 h-8 rounded bg-accent-orange flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 4H18C18.5523 4 19 4.44772 19 5V20L12 16L5 20V5C5 4.44772 5.44772 4 6 4Z" fill="#140000"></path>
+              <path d="M10.25 8.25V12.75L14 10.5L10.25 8.25Z" fill="#FF0000"></path>
+            </svg>
+          </div>
+
+          <!-- Toast Copy -->
+          <div class="flex-1 min-w-0 flex flex-col">
+            <p class="font-title text-title-sm text-dark-on-surface tabular-nums truncate" data-design-text-token="title-sm">12:34&#39;ten devam ediliyor</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Kaldığım Yer</p>
+          </div>
+
+          <!-- Action: Start over -->
+          <!-- COMPONENT: button-secondary -->
+          <button id="restart-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-sm py-gutter-xs rounded bg-accent-orange/15 text-dark-error hover:bg-accent-orange/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Baştan başla</span>
+          </button>
+
+          <!-- Close (X) icon button -->
+          <!-- COMPONENT: button-icon -->
+          <button id="close-toast-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bildirimi kapat" class="inline-flex items-center justify-center w-7 h-7 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 5-second auto-dismiss indicator line -->
+        <div class="h-1 w-full bg-dark-surface-container-highest" aria-hidden="true">
+          <div id="toast-timer-bar" class="h-full w-[72%] bg-accent-orange"></div>
+        </div>
+      </div>
+
+      <!-- Plain Video Player Progress Bar & Timestamp -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <div class="h-1 w-full rounded-full bg-dark-surface-container-highest overflow-hidden">
+          <div class="h-full w-[42%] bg-accent-orange"></div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">12:34 / 30:20</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('resume-toast');
+      const closeBtn = document.getElementById('close-toast-btn');
+      if (closeBtn && toast) {
+        closeBtn.addEventListener('click', function () {
+          toast.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

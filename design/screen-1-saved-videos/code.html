@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="tr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380, initial-scale=1.0">
+  <title>Kaldığım Yer — Kayıtlı Videolar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#FF0000',
+        'youtube-bg': '#0F0F0F',
+        'dark-primary': '#FF0000',
+        'dark-on-primary': '#140000',
+        'dark-primary-container': '#FF0000',
+        'dark-on-primary-container': '#140000',
+        'dark-secondary': '#E0E0E0',
+        'dark-on-secondary': '#181818',
+        'dark-error': '#FF6B63',
+        'dark-on-error': '#3B0002',
+        'dark-background': '#0F0F0F',
+        'dark-on-background': '#F1F1F1',
+        'dark-surface': '#0F0F0F',
+        'dark-surface-container-low': '#181818',
+        'dark-surface-container': '#212121',
+        'dark-surface-container-high': '#272727',
+        'dark-surface-container-highest': '#303030',
+        'dark-on-surface': '#F1F1F1',
+        'dark-on-surface-variant': '#AAAAAA',
+        'dark-outline': '#717171',
+        'dark-outline-variant': '#272727',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    /* Custom thin dark scrollbar for 380x600 popup */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0F0F0F; }
+    ::-webkit-scrollbar-thumb { background: #272727; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #303030; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased m-0 p-0">
+  <div class="w-full max-w-[380px] min-h-[884px] bg-dark-surface text-dark-on-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-10 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- Small red brand logo -->
+        <div class="w-8 h-8 rounded bg-accent-orange flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 4H18C18.5523 4 19 4.44772 19 5V20L12 16L5 20V5C5 4.44772 5.44772 4 6 4Z" fill="#140000"></path>
+            <path d="M10.25 8.25V12.75L14 10.5L10.25 8.25Z" fill="#FF0000"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Kaldığım Yer</h1>
+          <p id="saved-count" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">5 video kayıtlı</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ayarlar" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-orange transition-colors duration-state-change ease-state-change shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col px-page-margin pt-gutter-md pb-gutter-sm gap-gutter-md">
+
+      <!-- Search Box -->
+      <!-- COMPONENT: searchbar-standard -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant focus-within:border-accent-orange transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant shrink-0" aria-hidden="true">search</span>
+        <input id="video-search" type="search" aria-label="Başlık veya kanal ara" placeholder="Başlık veya kanal ara" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0 focus:outline-none">
+      </form>
+
+      <!-- Section Label + Clear All -->
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <h2 class="font-label text-label-sm text-dark-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">SON İZLENENLER</h2>
+        <!-- COMPONENT: button-destructive -->
+        <button id="clear-all-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center px-gutter-xs py-0.5 rounded text-dark-error hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-error transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Hepsini sil</span>
+        </button>
+      </div>
+
+      <!-- Saved Videos List -->
+      <!-- COMPONENT: list-trailing-action -->
+      <ul id="video-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="flex flex-col gap-gutter-xs">
+        <!-- Item 1 -->
+        <li class="video-row group flex items-start gap-gutter-md p-gutter-sm -mx-gutter-sm rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change" data-search="yapay zeka ile tasarım süreçleri nasıl değişiyor? barış özcan">
+          <div class="relative w-[104px] aspect-video shrink-0 rounded-sm overflow-hidden bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBfJMINemV1VGHZ9NaC2dfecspMPyxOjjsBTxU9TlxbJoSgxRAUXOktYids5bjheYrlX6h-YKedpq9GWMeI7Yg8yyB-4e2xddC0cQgayyCsZatKDiIA8ph43x5n0ufzVHIri5i2W44hHkijrU1cRQUx_qlXgckJMYXSe7NGxnEmx8I7vHwGg6HSkdCq8wFyPjkq_BJlTU316-xjgictmvm-Vu5G3n-S2J9L8ZHOYxX92NGS0NPbfpRbZo" alt="Yapay Zeka ile Tasarım Süreçleri Nasıl Değişiyor?" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 right-1 px-1 py-0.5 rounded-sm bg-youtube-bg/90 text-dark-on-surface font-label text-label-md tabular-nums leading-none" data-design-text-token="label-md">24:18</span>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-dark-surface-container-highest">
+              <div class="h-full w-[52%] bg-accent-orange"></div>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <p class="font-body text-body-md text-dark-on-surface line-clamp-2 text-pretty" data-design-text-token="body-md">Yapay Zeka ile Tasarım Süreçleri Nasıl Değişiyor?</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Barış Özcan</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums truncate" data-design-text-token="body-sm">12:34&#39;te kaldın · 29 gün sonra silinir</p>
+          </div>
+          <button type="button" aria-label="Kaydı sil" class="delete-row-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+          </button>
+        </li>
+
+        <!-- Item 2 -->
+        <li class="video-row group flex items-start gap-gutter-md p-gutter-sm -mx-gutter-sm rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change" data-search="typescript 5.8 ile gelen yeni özellikler ve performans ipuçları fatih kadir akın">
+          <div class="relative w-[104px] aspect-video shrink-0 rounded-sm overflow-hidden bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgHSP3WzO-_xo1OlikPnq_I0YAQ1d5PN-DNS9G4xE4K-F0JqI8yqmv-kn-gKgD9WGbQIYRM1H969dQ7F6ylAmB8OIakaXUIRNSoiHroLFGwqp8r_g9WBxy3Wz_FdRHOOWYzo8qcrlV-0yJUPkIzgfsfAaeKFCbjAgwewzjCEv82f04yBlOw2QVS32OsXHwvc5UX8Ffk_rGlKD0ChyNtKVyZLDgQzVlBJCYCXPUxcxTcSS3-hTn-utnkV8" alt="TypeScript 5.8 ile Gelen Yeni Özellikler" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 right-1 px-1 py-0.5 rounded-sm bg-youtube-bg/90 text-dark-on-surface font-label text-label-md tabular-nums leading-none" data-design-text-token="label-md">41:05</span>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-dark-surface-container-highest">
+              <div class="h-full w-[68%] bg-accent-orange"></div>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <p class="font-body text-body-md text-dark-on-surface line-clamp-2 text-pretty" data-design-text-token="body-md">TypeScript 5.8 ile Gelen Yeni Özellikler ve Performans İpuçları</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Fatih Kadir Akın</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums truncate" data-design-text-token="body-sm">27:50&#39;de kaldın · 26 gün sonra silinir</p>
+          </div>
+          <button type="button" aria-label="Kaydı sil" class="delete-row-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+          </button>
+        </li>
+
+        <!-- Item 3 -->
+        <li class="video-row group flex items-start gap-gutter-md p-gutter-sm -mx-gutter-sm rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change" data-search="evde v60 demleme rehberi: su sıcaklığı ve öğütme oranı kahve kulübü">
+          <div class="relative w-[104px] aspect-video shrink-0 rounded-sm overflow-hidden bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzY71zjhEvACBcx25JI5DFtP-29jfjoqceKdV800PdZg0SYSYaVFuaPQ3SSlaeJtA3G-QCTIVth4NlzppoJlbI7Uu8yhASD9WAcSV6YDAku6L39MbqzKj98a39NBUCxbFdR_fZMNlGEiiMgGhWJ5kYuw9DOfguktbEdbxd8dTulNfLut435CpXNR-EFP6pq3Q_PO-pkLwoSm7B_ZSHc6BjLkf6yAZ0GatnefnJs2LhkdlHpsp8F00iFgzJ" alt="Evde V60 Demleme Rehberi" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 right-1 px-1 py-0.5 rounded-sm bg-youtube-bg/90 text-dark-on-surface font-label text-label-md tabular-nums leading-none" data-design-text-token="label-md">15:42</span>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-dark-surface-container-highest">
+              <div class="h-full w-[34%] bg-accent-orange"></div>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <p class="font-body text-body-md text-dark-on-surface line-clamp-2 text-pretty" data-design-text-token="body-md">Evde V60 Demleme Rehberi: Su Sıcaklığı ve Öğütme Oranı</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Kahve Kulübü</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums truncate" data-design-text-token="body-sm">05:22&#39;de kaldın · 21 gün sonra silinir</p>
+          </div>
+          <button type="button" aria-label="Kaydı sil" class="delete-row-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+          </button>
+        </li>
+
+        <!-- Item 4 -->
+        <li class="video-row group flex items-start gap-gutter-md p-gutter-sm -mx-gutter-sm rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change" data-search="brütalist mimari neden hala bu kadar etkileyici? mimarlık notları">
+          <div class="relative w-[104px] aspect-video shrink-0 rounded-sm overflow-hidden bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMsuVaJLFXzK2xym0thJyNKP3Y995Z3vAe1yBvtCPKnCYpHFd_aKXD7-ggMkgOsCyIjAry_rdS0ZZv0-hl_2pnTBVO4cu7w9wpB5WNGZB85Pavc7sKoH5kFdy_nXQnhTwaPtg7tmK5ts93LehfTKKcvRiyNpsQwHcEUchkytnbxTnOOP2vqgmki2Uud5Vlr_504P_oPE2N1QiAXSgNQz0YHrnPiq-l8lXw_dXFS-zWrDkogIbOQIsNOMqLg78" alt="Brütalist Mimari Neden Hala Bu Kadar Etkileyici?" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 right-1 px-1 py-0.5 rounded-sm bg-youtube-bg/90 text-dark-on-surface font-label text-label-md tabular-nums leading-none" data-design-text-token="label-md">32:10</span>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-dark-surface-container-highest">
+              <div class="h-full w-[81%] bg-accent-orange"></div>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <p class="font-body text-body-md text-dark-on-surface line-clamp-2 text-pretty" data-design-text-token="body-md">Brütalist Mimari Neden Hala Bu Kadar Etkileyici?</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Mimarlık Notları</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums truncate" data-design-text-token="body-sm">26:03&#39;te kaldın · 14 gün sonra silinir</p>
+          </div>
+          <button type="button" aria-label="Kaydı sil" class="delete-row-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+          </button>
+        </li>
+
+        <!-- Item 5 -->
+        <li class="video-row group flex items-start gap-gutter-md p-gutter-sm -mx-gutter-sm rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change" data-search="analog synthesizer ile ambient müzik prodüksiyonu ses atölyesi">
+          <div class="relative w-[104px] aspect-video shrink-0 rounded-sm overflow-hidden bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhegwLiYvyaHz8YsC8Yn_WXqeLo1Wh-FQ8pQzlnUIx5-EXtQOhJoeKQsEQceMS_4lKix0-oc5eGWUEecyFBgQtb1cYRl8L_sDHeuUUbCxa5dqCFdgoHnII5NnBp8O5RlYBdQdN7MRTtUa27BW8JpNownS41RzklrGoiGAD7FUeWK4XnolYb8G551IuT9t2zpQaGx95V89ucjId6bVNCJ_4SwlqZfQeEOf3pFiPQVFu24CRgrkEdOLvMW9z-Q" alt="Analog Synthesizer ile Ambient Müzik Prodüksiyonu" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 right-1 px-1 py-0.5 rounded-sm bg-youtube-bg/90 text-dark-on-surface font-label text-label-md tabular-nums leading-none" data-design-text-token="label-md">58:30</span>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-dark-surface-container-highest">
+              <div class="h-full w-[22%] bg-accent-orange"></div>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <p class="font-body text-body-md text-dark-on-surface line-clamp-2 text-pretty" data-design-text-token="body-md">Analog Synthesizer ile Ambient Müzik Prodüksiyonu</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Ses Atölyesi</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums truncate" data-design-text-token="body-sm">12:51&#39;de kaldın · 8 gün sonra silinir</p>
+          </div>
+          <button type="button" aria-label="Kaydı sil" class="delete-row-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded text-dark-on-surface-variant hover:text-dark-error hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+          </button>
+        </li>
+      </ul>
+
+      <p id="empty-state" class="hidden py-gutter-xl text-center font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+        Kayıtlı video bulunamadı.
+      </p>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer class="sticky bottom-0 z-10 bg-dark-surface border-t border-dark-outline-variant px-page-margin py-gutter-sm text-center">
+      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">30 gün dokunulmayan kayıt otomatik silinir</p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('video-search');
+      const list = document.getElementById('video-list');
+      const countEl = document.getElementById('saved-count');
+      const emptyEl = document.getElementById('empty-state');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+
+      function updateCount() {
+        const rows = list.querySelectorAll('.video-row');
+        const visible = Array.from(rows).filter((r) => !r.classList.contains('hidden'));
+        countEl.textContent = rows.length + ' video kayıtlı';
+        emptyEl.classList.toggle('hidden', visible.length > 0);
+      }
+
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        list.querySelectorAll('.video-row').forEach(function (row) {
+          const text = row.getAttribute('data-search') || '';
+          row.classList.toggle('hidden', q !== '' && !text.includes(q));
+        });
+        updateCount();
+      });
+
+      list.addEventListener('click', function (e) {
+        const btn = e.target.closest('.delete-row-btn');
+        if (!btn) return;
+        const row = btn.closest('.video-row');
+        if (row) {
+          row.remove();
+          updateCount();
+        }
+      });
+
+      clearAllBtn.addEventListener('click', function () {
+        list.innerHTML = '';
+        updateCount();
+      });
+    })();
+  </script>
+
+
+</body></html>

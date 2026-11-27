@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "YouTube için Video Devam Ettirici",
+    "description": "Eklenti adı"
+  },
+  "extShortName": {
+    "message": "Video Devam Ettirici",
+    "description": "Kısa eklenti adı"
+  },
+  "extDescription": {
+    "message": "YouTube videolarında kaldığınız yeri hatırlar ve oradan devam ettirir.",
+    "description": "Eklenti açıklaması"
+  }
+}
