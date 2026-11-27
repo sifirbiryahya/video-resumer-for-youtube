@@ -10,5 +10,91 @@
   "extDescription": {
     "message": "YouTube videolarında kaldığınız yeri hatırlar ve oradan devam ettirir.",
     "description": "Eklenti açıklaması"
+  },
+  "savedCountOne": {
+    "message": "$COUNT$ video kayıtlı",
+    "description": "Başlıktaki sayaç, tekil",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "savedCountOther": {
+    "message": "$COUNT$ video kayıtlı",
+    "description": "Başlıktaki sayaç, çoğul",
+    "placeholders": { "count": { "content": "$1", "example": "5" } }
+  },
+  "searchPlaceholder": {
+    "message": "Başlık veya kanal ara",
+    "description": "Arama kutusu ipucu"
+  },
+  "recentLabel": {
+    "message": "Son izlenenler",
+    "description": "Liste bölüm etiketi (büyük harfle gösterilir)"
+  },
+  "clearAll": {
+    "message": "Hepsini sil",
+    "description": "Tüm kayıtları silen buton"
+  },
+  "deleteRow": {
+    "message": "Kaydı sil",
+    "description": "Satırdaki sil butonu (ipucu ve ekran okuyucu)"
+  },
+  "rowProgress": {
+    "message": "$CURRENT$ / $TOTAL$",
+    "description": "Satırda konum / süre",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12:34"
+      },
+      "total": {
+        "content": "$2",
+        "example": "30:20"
+      }
+    }
+  },
+  "expiresInDays": {
+    "message": "$DAYS$ gün sonra silinir",
+    "description": "Otomatik silinmeye kalan gün",
+    "placeholders": { "days": { "content": "$1", "example": "29" } }
+  },
+  "expiresInOneDay": {
+    "message": "1 gün sonra silinir",
+    "description": "Otomatik silinmeye bir gün kaldı"
+  },
+  "expiresToday": {
+    "message": "Bugün silinir",
+    "description": "Kayıt bugün silinecek"
+  },
+  "noResults": {
+    "message": "Kayıtlı video bulunamadı.",
+    "description": "Aramada sonuç yok"
+  },
+  "emptyTitle": {
+    "message": "Henüz kayıtlı video yok",
+    "description": "Boş durum başlığı"
+  },
+  "emptyText": {
+    "message": "YouTube'da bir video izlemeye başladığınızda kaldığınız yer otomatik olarak burada görünür.",
+    "description": "Boş durum açıklaması"
+  },
+  "footerNote": {
+    "message": "30 gün dokunulmayan kayıt otomatik silinir",
+    "description": "Alt bilgi notu"
+  },
+  "confirmTitle": {
+    "message": "Tüm kayıtlar silinsin mi?",
+    "description": "Hepsini sil onay başlığı"
+  },
+  "confirmText": {
+    "message": "$COUNT$ videonun kaldığınız yer bilgisi kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+    "description": "Hepsini sil onay metni",
+    "placeholders": { "count": { "content": "$1", "example": "5" } }
+  },
+  "confirmCancel": {
+    "message": "Vazgeç",
+    "description": "Onay iptal butonu"
+  },
+  "confirmDelete": {
+    "message": "Hepsini sil",
+    "description": "Onay butonu"
   }
 }

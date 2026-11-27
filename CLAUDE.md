@@ -55,6 +55,9 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
 - Tasarımda "Kaldığım Yer" yazan yerler yeni isimle (i18n'den gelen extension adı) değiştirilir.
 - Vurgu rengi `#FF0000`, arka plan `#0F0F0F`, font Inter. Popup 380×600 px.
 - Gradient, gölge, blur ve emoji yok (DESIGN.md'ye bakın).
+- Dışarıdan hiçbir şey yüklenmez: Tailwind CDN, Google Fonts, Material Symbols yok.
+  Stitch HTML'i düz CSS'e çevrilir, renkler CSS değişkenlerinde; Inter `fonts/` içinden,
+  ikonlar inline SVG (Material Symbols path'leri).
 - `design/` klasörü sadece referanstır: değiştirilmez ve eklenti paketine girmez.
 
 ## Dosya yapısı
@@ -69,6 +72,7 @@ popup/popup.html
 popup/popup.css
 popup/popup.js
 icons/icon16.png, icon48.png, icon128.png   # kullanıcı sağlar, Claude çizmez
+fonts/InterVariable.woff2, LICENSE.txt      # Inter (OFL), paket içinden yüklenir
 _locales/en/messages.json
 _locales/tr/messages.json
 design/              # sadece referans, pakete girmez

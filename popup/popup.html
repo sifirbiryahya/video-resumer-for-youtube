@@ -2,15 +2,99 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=380, initial-scale=1">
   <title data-i18n="extName"></title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
+  <!-- Üst bar -->
   <header class="header">
-    <h1 class="header__title" data-i18n="extName"></h1>
+    <div class="brand">
+      <div class="brand__logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 4H18C18.5523 4 19 4.44772 19 5V20L12 16L5 20V5C5 4.44772 5.44772 4 6 4Z" fill="#140000"/>
+          <path d="M10.25 8.25V12.75L14 10.5L10.25 8.25Z" fill="#FF0000"/>
+        </svg>
+      </div>
+      <div class="brand__text">
+        <h1 class="brand__title" data-i18n="extName" data-i18n-title="extName"></h1>
+        <p id="saved-count" class="brand__count"></p>
+      </div>
+    </div>
   </header>
-  <main class="main"></main>
+
+  <!-- Kayıtlı videolar (screen-1) -->
+  <main id="list-view" class="main" hidden>
+    <form class="search" role="search">
+      <svg class="search__icon" viewBox="0 -960 960 960" aria-hidden="true">
+        <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+      </svg>
+      <input id="search-input" class="search__input" type="search" autocomplete="off"
+             data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchPlaceholder">
+    </form>
+
+    <div class="section">
+      <h2 class="section__label" data-i18n="recentLabel"></h2>
+      <button id="clear-all-btn" class="btn-destructive" type="button" data-i18n="clearAll"></button>
+    </div>
+
+    <ul id="video-list" class="video-list"></ul>
+    <p id="no-results" class="no-results" data-i18n="noResults" hidden></p>
+  </main>
+
+  <!-- Boş durum (screen-3) -->
+  <main id="empty-view" class="main main--empty" hidden>
+    <div class="empty">
+      <div class="empty__icon">
+        <svg viewBox="0 -960 960 960" aria-hidden="true">
+          <path d="m380-300 280-180-280-180v360ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/>
+        </svg>
+      </div>
+      <div class="empty__text">
+        <h2 class="empty__title" data-i18n="emptyTitle"></h2>
+        <p class="empty__desc" data-i18n="emptyText"></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Alt bilgi -->
+  <footer class="footer">
+    <p data-i18n="footerNote"></p>
+  </footer>
+
+  <!-- Liste satırı şablonu -->
+  <template id="row-template">
+    <li class="video-row" tabindex="0">
+      <div class="thumb">
+        <img class="thumb__img" alt="" loading="lazy">
+        <span class="thumb__duration"></span>
+        <div class="thumb__track"><div class="thumb__progress"></div></div>
+      </div>
+      <div class="video-row__info">
+        <p class="video-row__title"></p>
+        <p class="video-row__channel"></p>
+        <p class="video-row__meta video-row__progress"></p>
+        <p class="video-row__meta video-row__expires"></p>
+      </div>
+      <button class="btn-row-delete" type="button" data-i18n-title="deleteRow" data-i18n-aria-label="deleteRow">
+        <svg viewBox="0 -960 960 960" aria-hidden="true">
+          <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+        </svg>
+      </button>
+    </li>
+  </template>
+
+  <!-- Hepsini sil onayı -->
+  <dialog id="confirm-dialog" class="dialog">
+    <form method="dialog" class="dialog__body">
+      <h2 class="dialog__title" data-i18n="confirmTitle"></h2>
+      <p id="confirm-text" class="dialog__text"></p>
+      <div class="dialog__actions">
+        <button class="btn-secondary" type="submit" value="cancel" data-i18n="confirmCancel"></button>
+        <button class="btn-danger" type="submit" value="confirm" data-i18n="confirmDelete"></button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="../storage.js"></script>
   <script src="popup.js"></script>

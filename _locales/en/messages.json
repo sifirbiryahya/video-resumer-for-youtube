@@ -10,5 +10,91 @@
   "extDescription": {
     "message": "Remembers where you stopped watching YouTube videos and resumes from there.",
     "description": "Extension description"
+  },
+  "savedCountOne": {
+    "message": "$COUNT$ video saved",
+    "description": "Header counter, singular",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "savedCountOther": {
+    "message": "$COUNT$ videos saved",
+    "description": "Header counter, plural",
+    "placeholders": { "count": { "content": "$1", "example": "5" } }
+  },
+  "searchPlaceholder": {
+    "message": "Search title or channel",
+    "description": "Search box placeholder"
+  },
+  "recentLabel": {
+    "message": "Recently watched",
+    "description": "List section label (shown uppercase)"
+  },
+  "clearAll": {
+    "message": "Delete all",
+    "description": "Button that deletes all entries"
+  },
+  "deleteRow": {
+    "message": "Delete entry",
+    "description": "Delete button on a row (tooltip and screen reader)"
+  },
+  "rowProgress": {
+    "message": "$CURRENT$ / $TOTAL$",
+    "description": "Row position / duration",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12:34"
+      },
+      "total": {
+        "content": "$2",
+        "example": "30:20"
+      }
+    }
+  },
+  "expiresInDays": {
+    "message": "Deleted in $DAYS$ days",
+    "description": "Days until automatic deletion",
+    "placeholders": { "days": { "content": "$1", "example": "29" } }
+  },
+  "expiresInOneDay": {
+    "message": "Deleted in 1 day",
+    "description": "One day until automatic deletion"
+  },
+  "expiresToday": {
+    "message": "Deleted today",
+    "description": "Entry will be deleted today"
+  },
+  "noResults": {
+    "message": "No saved videos found.",
+    "description": "Search returned nothing"
+  },
+  "emptyTitle": {
+    "message": "No saved videos yet",
+    "description": "Empty state title"
+  },
+  "emptyText": {
+    "message": "When you start watching a video on YouTube, the spot where you left off will show up here automatically.",
+    "description": "Empty state description"
+  },
+  "footerNote": {
+    "message": "Entries untouched for 30 days are deleted automatically",
+    "description": "Footer note"
+  },
+  "confirmTitle": {
+    "message": "Delete all entries?",
+    "description": "Delete-all confirmation title"
+  },
+  "confirmText": {
+    "message": "$COUNT$ saved positions will be permanently deleted. This can't be undone.",
+    "description": "Delete-all confirmation text",
+    "placeholders": { "count": { "content": "$1", "example": "5" } }
+  },
+  "confirmCancel": {
+    "message": "Cancel",
+    "description": "Confirmation cancel button"
+  },
+  "confirmDelete": {
+    "message": "Delete all",
+    "description": "Confirmation approve button"
   }
 }
