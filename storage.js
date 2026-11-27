@@ -1,7 +1,17 @@
 // Ortak sabitler ve storage yardımcıları (content, popup ve background kullanır)
+
+// Test anahtarı: true iken kayıtlar 1 dakikada silinir, temizlik alarmı dakikada bir çalışır.
+// Commit'te false kalmalı.
+const DEBUG = false;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const DEBUG_EXPIRE_MS = 60 * 1000;
+const DEFAULT_SETTINGS = { expireDays: 30 };
+
 const VR = {
   LOG_PREFIX: "[Video Resumer]",
   STORAGE_KEY: "videos",
+  SETTINGS_KEY: "settings",
 
   log(...args) {
     console.log(VR.LOG_PREFIX, ...args);
@@ -37,6 +47,11 @@ async function storageSafely(fn, fallback) {
 async function readVideos() {
   const data = await chrome.storage.local.get(VR.STORAGE_KEY);
   return data[VR.STORAGE_KEY] || {};
+}
+
+async function readSettings() {
+  const data = await chrome.storage.local.get(VR.SETTINGS_KEY);
+  return { ...DEFAULT_SETTINGS, ...(data[VR.SETTINGS_KEY] || {}) };
 }
 
 // Yazmalar sırayla çalışır, aynı bağlamdaki kayıtlar birbirini ezmez
@@ -76,6 +91,50 @@ function deleteVideo(id) {
     await chrome.storage.local.set({ [VR.STORAGE_KEY]: videos });
     return true;
   });
+}
+
+// Ayarlar (varsayılanlarla birleşik)
+function getSettings() {
+  return storageSafely(readSettings, { ...DEFAULT_SETTINGS });
+}
+
+// Bir kaydın dokunulmadan kalabileceği süre (ms)
+function getExpireMs(settings) {
+  return DEBUG ? DEBUG_EXPIRE_MS : settings.expireDays * DAY_MS;
+}
+
+// Videoya tekrar girildi: sadece updatedAt yenilenir, time korunur
+function touchVideo(id) {
+  return enqueueWrite(async () => {
+    const videos = await readVideos();
+    if (!videos[id]) return false;
+    videos[id].updatedAt = Date.now();
+    await chrome.storage.local.set({ [VR.STORAGE_KEY]: videos });
+    return true;
+  });
+}
+
+// Süresi geçen kayıtları siler; silinen sayısını döndürür
+function cleanup() {
+  return enqueueWrite(async () => {
+    const [videos, settings] = await Promise.all([readVideos(), readSettings()]);
+    const expireMs = getExpireMs(settings);
+    const now = Date.now();
+    let removed = 0;
+
+    for (const [id, video] of Object.entries(videos)) {
+      if (now - (video.updatedAt || 0) > expireMs) {
+        delete videos[id];
+        removed++;
+      }
+    }
+
+    if (removed > 0) {
+      await chrome.storage.local.set({ [VR.STORAGE_KEY]: videos });
+      VR.log("temizlik:", removed, "kayıt silindi");
+    }
+    return removed;
+  }).then((n) => n || 0);
 }
 
 // Tüm video kayıtlarını siler (diğer anahtarlara dokunmaz)

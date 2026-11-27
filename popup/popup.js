@@ -1,6 +1,4 @@
-// Kayıtlı videolar listesi, arama ve silme
-const EXPIRE_DAYS = 30;
-const DAY_MS = 24 * 60 * 60 * 1000;
+// Kayıtlı videolar listesi, arama ve silme (DAY_MS, getExpireMs vb. storage.js'ten)
 const THUMB_URL = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const WATCH_URL = (id, time) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${time}s`;
 
@@ -17,11 +15,14 @@ const els = {
   clearAll: document.getElementById("clear-all-btn"),
   template: document.getElementById("row-template"),
   dialog: document.getElementById("confirm-dialog"),
-  confirmText: document.getElementById("confirm-text")
+  confirmText: document.getElementById("confirm-text"),
+  footerNote: document.getElementById("footer-note")
 };
 
 // Sıralı kayıtlar: [{ id, title, channel, time, duration, updatedAt }]
 let entries = [];
+// Ayarlardan gelen silinme süresi (ms)
+let expireMs = getExpireMs(DEFAULT_SETTINGS);
 
 // data-i18n özniteliklerini messages.json'dan doldur
 function applyI18n(root = document) {
@@ -51,9 +52,9 @@ function formatTime(totalSeconds) {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-// updatedAt + 30 güne göre kalan gün yazısı
+// updatedAt + silinme süresine göre kalan gün yazısı
 function expiresText(updatedAt) {
-  const days = Math.max(0, Math.ceil((updatedAt + EXPIRE_DAYS * DAY_MS - Date.now()) / DAY_MS));
+  const days = Math.max(0, Math.ceil((updatedAt + expireMs - Date.now()) / DAY_MS));
   if (days === 0) return msg("expiresToday");
   if (days === 1) return msg("expiresInOneDay");
   return msg("expiresInDays", [String(days)]);
@@ -98,9 +99,13 @@ function renderList() {
   els.noResults.hidden = visible.length > 0;
 }
 
-// Storage'dan oku, ekranı seç ve çiz
+// Önce süresi geçenleri sil, sonra storage'dan oku, ekranı seç ve çiz
 async function render() {
-  const videos = await getAll();
+  await cleanup();
+  const [videos, settings] = await Promise.all([getAll(), getSettings()]);
+  expireMs = getExpireMs(settings);
+  els.footerNote.textContent = msg("footerNote", [String(settings.expireDays)]);
+
   entries = Object.entries(videos)
     .map(([id, v]) => ({ id, ...v }))
     .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));

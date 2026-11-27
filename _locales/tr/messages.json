@@ -77,8 +77,9 @@
     "description": "Boş durum açıklaması"
   },
   "footerNote": {
-    "message": "30 gün dokunulmayan kayıt otomatik silinir",
-    "description": "Alt bilgi notu"
+    "message": "$DAYS$ gün dokunulmayan kayıt otomatik silinir",
+    "description": "Alt bilgi notu",
+    "placeholders": { "days": { "content": "$1", "example": "30" } }
   },
   "confirmTitle": {
     "message": "Tüm kayıtlar silinsin mi?",

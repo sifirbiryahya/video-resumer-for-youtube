@@ -32,7 +32,16 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
 ```
 
 - `time` ve `duration` saniye, `updatedAt` milisaniye (`Date.now()`).
+- Ayarlar ayrı `settings` anahtarında: `{ "expireDays": 30 }` (varsayılanlar `storage.js` → `DEFAULT_SETTINGS`).
 - Storage erişimi `storage.js` üzerinden yapılır (content script, popup ve background ortak kullanır).
+
+## Otomatik silme
+
+- Kural tek yerde, `storage.js` → `cleanup()`: `şimdi − updatedAt > expireDays × 24 saat` ise kayıt silinir.
+- Çalıştığı yerler: günlük `cleanup` alarmı (background), `runtime.onStartup`, kurulum ve popup'ın her açılışı.
+- Kayıtlı videoya tekrar girilince `touchVideo()` sadece `updatedAt`'i yeniler; `time` değişmez.
+- Popup'taki "X gün sonra silinir" ve alt bilgi aynı `expireDays` değerini kullanır, 30 sabit yazılmaz.
+- `storage.js` başındaki `DEBUG` true iken süre 1 dakika, alarm dakikada bir. **Commit'te `DEBUG = false` kalır.**
 
 ## Dil desteği (i18n)
 

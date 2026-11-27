@@ -77,8 +77,9 @@
     "description": "Empty state description"
   },
   "footerNote": {
-    "message": "Entries untouched for 30 days are deleted automatically",
-    "description": "Footer note"
+    "message": "Entries untouched for $DAYS$ days are deleted automatically",
+    "description": "Footer note",
+    "placeholders": { "days": { "content": "$1", "example": "30" } }
   },
   "confirmTitle": {
     "message": "Delete all entries?",

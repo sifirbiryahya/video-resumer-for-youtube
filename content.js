@@ -131,6 +131,9 @@
       ready: isNewElement || state.loadedSinceNav
     });
     VR.log("takip ediliyor:", id);
+
+    // Kayıtlı videoya tekrar girildi: silinme sayacını sıfırla (time değişmez)
+    touchVideo(id).then((ok) => ok && VR.log("yenilendi:", id));
   }
 
   function findVideo(id, tries) {
