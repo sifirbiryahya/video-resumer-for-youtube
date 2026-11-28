@@ -115,6 +115,8 @@ _locales/en/messages.json
 _locales/tr/messages.json
 design/              # sadece referans, pakete girmez
 PRIVACY.md           # gizlilik açıklaması (tr + en), pakete girmez
+README.md            # GitHub sayfası: özellikler + elle kurulum (tr + en), pakete girmez
+LICENSE              # MIT, pakete girmez
 pack.ps1             # mağaza ZIP'ini dist/ altına üretir, pakete girmez
 dist/                # ZIP çıktısı (git dışı)
 ```

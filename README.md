@@ -1,0 +1,77 @@
+# Video Resumer for YouTube
+
+**[Türkçe](#türkçe) · [English](#english)**
+
+---
+
+## Türkçe
+
+YouTube videolarında kaldığınız yeri hatırlayan ve videoyu tekrar açtığınızda oradan devam ettiren Chrome eklentisi.
+
+### Özellikler
+
+- İzlediğiniz videonun konumunu otomatik kaydeder ve tekrar açtığınızda oraya atlar.
+- Oynatıcının köşesinde kısa bir bildirim gösterir. **Baştan başla** ile videoyu en başa alabilirsiniz.
+- Eklenti simgesinden kayıtlı videoların listesine ulaşırsınız. Listede arama yapabilir, tek tek ya da hepsini birden silebilirsiniz.
+- Dokunulmayan kayıtlar 7, 30 veya 90 gün sonra kendiliğinden silinir.
+- Ayarlar: otomatik devam, en az kaç saniye izlenince kaydedileceği, video bitince kaydın silinmesi.
+- Kayıtlar dışa ve içe aktarılabilir, böylece başka bir bilgisayara taşınabilir.
+- Türkçe ve İngilizce arayüz, açık ve koyu tema.
+- Hiçbir veri bilgisayarınızdan çıkmaz. Ayrıntılar [PRIVACY.md](PRIVACY.md) dosyasında.
+
+### Kurulum
+
+Eklenti Chrome Web Store'da değil, aşağıdaki adımlarla elle kurulur:
+
+1. [Releases](../../releases/latest) sayfasından `video-resumer-x.y.z.zip` dosyasını indirin.
+   Releases boşsa yeşil **Code** düğmesinden **Download ZIP** ile de indirebilirsiniz.
+2. ZIP'i bir klasöre çıkarın, örneğin `Belgeler\video-resumer`.
+3. Chrome'da adres çubuğuna `chrome://extensions` yazın.
+4. Sağ üstten **Geliştirici modu**'nu açın.
+5. **Paketlenmemiş öğe yükle** düğmesine basın ve `manifest.json` dosyasının bulunduğu klasörü seçin.
+
+Bu kadar. Kurulumdan sonra klasörü silmeyin ve taşımayın, çünkü Chrome eklentiyi o klasörden çalıştırır.
+Edge, Brave gibi Chromium tabanlı tarayıcılarda da aynı adımlar geçerlidir (Edge'de adres `edge://extensions`).
+
+### Güncelleme
+
+Yeni sürümü indirip aynı klasörün üzerine çıkarın. Sonra `chrome://extensions` sayfasında eklentinin ↻ (yenile) düğmesine basın. Kayıtlarınız silinmez.
+
+---
+
+## English
+
+A Chrome extension that remembers where you stopped watching a YouTube video and resumes from there next time.
+
+### Features
+
+- Saves your position automatically and jumps back to it when you reopen the video.
+- Shows a short notice on the player. **Start over** takes the video back to the beginning.
+- The toolbar popup lists your saved videos. You can search them and delete one or all of them.
+- Entries you don't touch are deleted automatically after 7, 30 or 90 days.
+- Settings: auto-resume, minimum watch time before saving, delete when the video ends.
+- Export and import your entries to move them to another computer.
+- English and Turkish interface, light and dark theme.
+- No data ever leaves your computer. See [PRIVACY.md](PRIVACY.md).
+
+### Installation
+
+The extension is not on the Chrome Web Store. Install it manually:
+
+1. Download `video-resumer-x.y.z.zip` from the [Releases](../../releases/latest) page.
+   If there is no release yet, use the green **Code** button → **Download ZIP**.
+2. Extract the ZIP into a folder, e.g. `Documents\video-resumer`.
+3. Open `chrome://extensions` in Chrome.
+4. Turn on **Developer mode** (top right).
+5. Click **Load unpacked** and select the folder that contains `manifest.json`.
+
+Don't delete or move the folder afterwards, because Chrome runs the extension from it.
+The same steps work in other Chromium browsers such as Edge and Brave (`edge://extensions` in Edge).
+
+### Updating
+
+Download the new version and extract it over the same folder. Then click the ↻ (reload) button on the extension's card in `chrome://extensions`. Your entries are kept.
+
+---
+
+License: [MIT](LICENSE). Inter font: SIL Open Font License 1.1.
