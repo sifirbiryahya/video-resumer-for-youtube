@@ -119,7 +119,7 @@ fonts/InterVariable.woff2, LICENSE.txt      # Inter (OFL), paket içinden yükle
 _locales/en/messages.json
 _locales/tr/messages.json
 design/              # sadece referans, pakete girmez
-docs/                # README ekran görüntüleri + social-preview.png (örnek verilerle), pakete girmez
+docs/                # README ekran görüntüleri + social-preview.png (sadece CC lisanslı Blender filmleriyle, README'de atıf var), pakete girmez
 PRIVACY.md           # gizlilik açıklaması (tr + en), pakete girmez
 README.md            # GitHub sayfası: özellikler + elle kurulum (tr + en), pakete girmez
 LICENSE              # MIT, pakete girmez

@@ -26,14 +26,14 @@ YouTube videolarında kaldığınız yeri hatırlayan ve videoyu tekrar açtığ
 </p>
 
 <p align="center">
-  <img src="docs/toast-tr.png" width="780" alt="Oynatıcıda 12:34'ten devam ediliyor bildirimi">
+  <img src="docs/toast-tr.webp" width="780" alt="Oynatıcıda Big Buck Bunny üzerinde 01:24'ten devam ediliyor bildirimi">
 </p>
 <p align="center">
-  <img src="docs/popup-tr.png" width="382" alt="Kayıtlı videolar listesi">
+  <img src="docs/popup-tr.webp" width="382" alt="Kayıtlı videolar listesi">
   <img src="docs/settings-tr.png" width="382" alt="Ayarlar sayfası">
 </p>
 
-<sub>Görsellerdeki videolar ve oynatıcı örnektir.</sub>
+<sub>Ekran görüntüleri YouTube'daki gerçek videolarla alındı: [Big Buck Bunny](https://www.youtube.com/watch?v=aqz-KE-bpKQ), [Sintel](https://www.youtube.com/watch?v=eRsGyueVLvQ) (© Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), [Spring](https://www.youtube.com/watch?v=WhWc3b3KhnY), [Sprite Fright](https://www.youtube.com/watch?v=_cMxraX_5RE) (© Blender Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Blender'ın bu projeyle bağlantısı yoktur.</sub>
 
 ### Özellikler
 
@@ -77,14 +77,14 @@ A Chrome extension that remembers where you stopped watching a YouTube video and
 </p>
 
 <p align="center">
-  <img src="docs/toast-en.png" width="780" alt="Resuming from 12:34 notice on the player">
+  <img src="docs/toast-en.webp" width="780" alt="Resuming from 01:24 notice on Big Buck Bunny">
 </p>
 <p align="center">
-  <img src="docs/popup-en.png" width="382" alt="List of saved videos">
+  <img src="docs/popup-en.webp" width="382" alt="List of saved videos">
   <img src="docs/settings-en.png" width="382" alt="Settings page">
 </p>
 
-<sub>The videos and the player in the images are examples.</sub>
+<sub>Screenshots were taken with real videos on YouTube: [Big Buck Bunny](https://www.youtube.com/watch?v=aqz-KE-bpKQ), [Sintel](https://www.youtube.com/watch?v=eRsGyueVLvQ) (© Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), [Spring](https://www.youtube.com/watch?v=WhWc3b3KhnY), [Sprite Fright](https://www.youtube.com/watch?v=_cMxraX_5RE) (© Blender Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Blender is not affiliated with this project.</sub>
 
 ### Features
 
