@@ -21,9 +21,13 @@
   const FIND_RETRY_MS = 500;
   const FIND_MAX_TRIES = 20;
   const DELETED = -1;
-  const YT_RESUMED_SEC = 5; // YouTube bundan ileri sardıysa karışma
+  const RESUME_NEAR_SEC = 3; // oynatıcı kayda bu kadar yakınsa atlamaya gerek yok
+  const GUARD_MS = 4000; // atladıktan sonra YouTube geri sararsa bu süre içinde tekrar atla
+  const GUARD_TRIES = 2;
   const DURATION_TOLERANCE_SEC = 2; // kayıttaki süre ile oynatılan medya eşleşmeli
   const TOAST_MS = 5000;
+  const AD_SETTLE_MS = 1500; // reklam bitince element bir süre reklam medyasında kalabilir
+  const REARM_SEC = 10; // atlamadan sonra bu kadar izlenmeden reklam girerse yeniden atla
 
   // Ayarlar (minWatchSec, deleteOnFinish, autoResume); canlı güncellenir
   let settings = { ...DEFAULT_SETTINGS };
@@ -45,12 +49,19 @@
     lastSavedTime: null,
     ready: false, // element bu videoyu yükledi mi
     loadedSinceNav: false, // son geçişten beri yeni kaynak yüklendi mi
-    resume: null // bekleyen atlama: { time, duration }
+    resume: null, // bekleyen atlama: { time, duration }
+    resumed: null, // yapılan son atlama (reklam araya girerse tekrar kurulur)
+    guard: null, // atlamadan sonraki kısa koruma: { time, until, tries }
+    adAt: 0 // reklamın son görüldüğü an
   };
   let findTimer = null;
+  let navigatedInside = false; // ilk açılıştan sonra YouTube içinde sayfa değişti mi
 
   const isAdShowing = () =>
     document.querySelector(SELECTORS.player)?.classList.contains(SELECTORS.adClass) ?? false;
+
+  // Reklam yeni bitti, yeni kaynak da yüklenmedi: elementteki süre/konum hâlâ reklamın olabilir
+  const adJustEnded = () => state.adAt > 0 && Date.now() - state.adAt < AD_SETTLE_MS;
 
   function firstText(selectors) {
     for (const sel of selectors) {
@@ -127,15 +138,42 @@
     if (target.duration > 0 && Math.abs(el.duration - target.duration) > DURATION_TOLERANCE_SEC) return;
 
     state.resume = null;
-    if (el.currentTime > YT_RESUMED_SEC) {
-      VR.log("YouTube zaten ileri sardı, atlanmadı:", state.id);
-      return;
-    }
-
-    el.currentTime = target.time;
+    // YouTube kendi saniyesini (geçmiş linki, kendi devamı) uygulamış olabilir: kayıt kazanır
+    if (Math.abs(el.currentTime - target.time) > RESUME_NEAR_SEC) el.currentTime = target.time;
+    state.resumed = target;
+    state.guard = { time: target.time, until: Date.now() + GUARD_MS, tries: GUARD_TRIES };
     VR.log("devam:", state.id, target.time);
     showToast(target.time);
   }
+
+  // Reklam görüldü. Atlamadan hemen sonra geldiyse YouTube içeriği 0'dan açabilir: atlamayı yeniden kur
+  function onAd() {
+    state.adAt = Date.now();
+    state.guard = null;
+    const last = state.resumed;
+    if (!last || state.resume || state.time > last.time + REARM_SEC) return;
+    state.resume = last;
+    hideToast(true);
+    VR.log("reklam araya girdi, atlama bekliyor:", state.id);
+  }
+
+  // Atladıktan hemen sonra YouTube kendi başlangıç saniyesine sararsa kayda geri dön
+  function holdResume() {
+    const g = state.guard;
+    if (!g) return;
+    if (Date.now() > g.until || g.tries <= 0) {
+      state.guard = null;
+      return;
+    }
+    const t = state.el.currentTime;
+    if (t >= g.time - RESUME_NEAR_SEC && t <= g.time + GUARD_MS / 1000 + RESUME_NEAR_SEC) return;
+    g.tries--;
+    state.el.currentTime = g.time;
+    VR.log("YouTube geri sardı, tekrar atlandı:", state.id, g.time);
+  }
+
+  // Kullanıcı oynatıcıya dokunduysa (sarma, tuş) korumayı bırak
+  const releaseGuard = () => (state.guard = null);
 
   // "Baştan başla": başa al ve kaydı sil
   function restart() {
@@ -145,6 +183,9 @@
     el.currentTime = 0;
     state.time = 0;
     state.lastSavedTime = null;
+    state.resume = null;
+    state.resumed = null;
+    state.guard = null;
     deleteVideo(id).then((ok) => ok && VR.log("baştan başlandı, silindi:", id));
   }
 
@@ -262,8 +303,14 @@
   // ---------- Video olayları ----------
 
   function onTimeUpdate() {
-    if (!state.id || !state.ready || isAdShowing()) return;
+    if (!state.id || !state.ready) return;
+    if (isAdShowing()) {
+      onAd();
+      return;
+    }
     tryResume();
+    if (adJustEnded()) return;
+    holdResume();
     state.time = state.el.currentTime;
     state.duration = state.el.duration;
     readMeta();
@@ -274,6 +321,7 @@
   function onLoad() {
     state.loadedSinceNav = true;
     if (state.id) state.ready = true;
+    if (!isAdShowing()) state.adAt = 0; // reklamsız yeni kaynak: değerler artık içeriğin
     tryResume();
   }
 
@@ -303,6 +351,9 @@
       lastSaveAt: 0,
       lastSavedTime: null,
       resume: null,
+      resumed: null,
+      guard: null,
+      adAt: 0,
       // Aynı element yeniden kullanılıyorsa yeni kaynak yüklenene kadar bekle
       ready: isNewElement || state.loadedSinceNav
     });
@@ -325,13 +376,27 @@
     }
   }
 
-  // Video ID ve t= sadece burada, bağlanırken URL'den okunur
+  // Sayfa YouTube dışından mı açıldı (paylaşılan link, popup'tan yeni sekme)?
+  // YouTube içi tıklama (geçmiş vb.), yenileme ve geri/ileri dışarıdan sayılmaz.
+  function openedFromOutside() {
+    if (navigatedInside) return false;
+    const type = performance.getEntriesByType("navigation")[0]?.type;
+    if (type === "reload" || type === "back_forward") return false;
+    try {
+      return !/(^|\.)youtube\.com$/.test(new URL(document.referrer).hostname);
+    } catch (_) {
+      return true; // referrer yok: adres elle girildi ya da yeni sekme
+    }
+  }
+
+  // Video ID ve t= sadece burada, bağlanırken URL'den okunur.
+  // t= yalnızca dışarıdan gelen linkte kazanır; YouTube'un geçmiş linkindeki t= yok sayılır.
   function attach() {
     clearTimeout(findTimer);
     if (location.pathname !== "/watch") return;
     const params = new URLSearchParams(location.search);
     const id = params.get("v");
-    const hasTimeParam = params.has("t") || /[#&]t=/.test(location.hash);
+    const hasTimeParam = (params.has("t") || /[#&]t=/.test(location.hash)) && openedFromOutside();
     if (id) findVideo(id, hasTimeParam, 0);
   }
 
@@ -346,8 +411,12 @@
       duration: null,
       ready: false,
       loadedSinceNav: false,
-      resume: null
+      resume: null,
+      resumed: null,
+      guard: null,
+      adAt: 0
     });
+    navigatedInside = true;
   }
 
   document.addEventListener("yt-navigate-start", onNavigateStart);
@@ -356,6 +425,8 @@
     if (document.visibilityState === "hidden") persist();
   });
   window.addEventListener("pagehide", persist);
+  document.addEventListener("pointerdown", releaseGuard, true);
+  document.addEventListener("keydown", releaseGuard, true);
 
   attach();
 })();

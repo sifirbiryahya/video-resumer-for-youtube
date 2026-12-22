@@ -60,7 +60,12 @@ YouTube videolarında kalınan yeri hatırlayıp sonraki açılışta oradan dev
 ## Devam ettirme
 
 - Kayıtlı video açılınca (`autoResume` açıksa) kayıtlı saniyeye atlanır ve oynatıcının sol altında 5 sn'lik bildirim çıkar.
-- Atlanmaz: URL'de `t=` varsa, YouTube zaten 5 sn'den ileri sardıysa. Reklam bitene kadar beklenir.
+- Kayıt, YouTube'un kendi konumuna (geçmiş linkindeki `t=`, yenilemede YouTube'un devamı) üstün gelir.
+  Tek istisna: YouTube dışından açılan `t=`'li link (paylaşılan zaman damgası; referrer youtube değil,
+  yenileme/geri-ileri değil, SPA geçişi değil). Oynatıcı zaten kayda ±3 sn yakınsa sarılmaz, sadece bildirim çıkar.
+- Atladıktan sonraki 4 sn içinde YouTube geri sararsa tekrar atlanır; kullanıcı tıklar/tuşa basarsa bu koruma bırakılır.
+- Reklam bitene kadar beklenir. Atlamadan sonra 10 sn izlenmeden reklam girerse atlama reklamdan sonra tekrarlanır.
+  Reklam bittikten sonra yeni kaynak yüklenene kadar (en çok 1,5 sn) elementin değerleriyle kayıt/silme yapılmaz.
   Oynatılan medyanın süresi kayıttaki süreyle (±2 sn) eşleşmeden atlanmaz; böylece reklam veya eski video sarılmaz.
 - "Baştan başla" videoyu 0'a alır ve kaydı siler.
 - Popup'tan açılan link: `autoResume` açıksa `t=` eklenmez (atlama ve bildirim content.js'ten gelir),
