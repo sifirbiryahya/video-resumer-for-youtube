@@ -8,6 +8,8 @@
 
 YouTube videolarında kaldığınız yeri hatırlayan ve videoyu tekrar açtığınızda oradan devam ettiren Chrome eklentisi.
 
+> **Not:** Bu eklenti YouTube'un veya Google'ın resmî ürünü değildir. Bağımsız bir projedir; YouTube ya da Google ile bağlantısı yoktur, onlar tarafından desteklenmez veya onaylanmaz. YouTube, Google LLC'nin ticari markasıdır.
+
 ### Özellikler
 
 - İzlediğiniz videonun konumunu otomatik kaydeder ve tekrar açtığınızda oraya atlar.
@@ -42,6 +44,8 @@ Yeni sürümü indirip aynı klasörün üzerine çıkarın. Sonra `chrome://ext
 ## English
 
 A Chrome extension that remembers where you stopped watching a YouTube video and resumes from there next time.
+
+> **Note:** This extension is not an official YouTube or Google product. It is an independent project and is not affiliated with, sponsored by or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.
 
 ### Features
 
