@@ -1,6 +1,17 @@
-# Video Resumer for YouTube
+<p align="center">
+  <img src="icons/icon128.png" width="112" height="112" alt="Video Resumer for YouTube logo">
+</p>
 
-**[Türkçe](#türkçe) · [English](#english)**
+<h1 align="center">Video Resumer for YouTube</h1>
+
+<p align="center">
+  YouTube'da kaldığın yerden devam et.<br>
+  Resume YouTube videos where you left off.
+</p>
+
+<p align="center">
+  <b><a href="#türkçe">Türkçe</a> · <a href="#english">English</a> · <a href="../../releases/latest">İndir / Download</a></b>
+</p>
 
 ---
 
@@ -9,6 +20,20 @@
 YouTube videolarında kaldığınız yeri hatırlayan ve videoyu tekrar açtığınızda oradan devam ettiren Chrome eklentisi.
 
 > **Not:** Bu eklenti YouTube'un veya Google'ın resmî ürünü değildir. Bağımsız bir projedir; YouTube ya da Google ile bağlantısı yoktur, onlar tarafından desteklenmez veya onaylanmaz. YouTube, Google LLC'nin ticari markasıdır.
+
+<p>
+  <a href="../../releases/latest"><img src="docs/download-tr.png" height="52" alt="Son sürümü indir"></a>
+</p>
+
+<p align="center">
+  <img src="docs/toast-tr.png" width="780" alt="Oynatıcıda 12:34'ten devam ediliyor bildirimi">
+</p>
+<p align="center">
+  <img src="docs/popup-tr.png" width="382" alt="Kayıtlı videolar listesi">
+  <img src="docs/settings-tr.png" width="382" alt="Ayarlar sayfası">
+</p>
+
+<sub>Görsellerdeki videolar ve oynatıcı örnektir.</sub>
 
 ### Özellikler
 
@@ -46,6 +71,20 @@ Yeni sürümü indirip aynı klasörün üzerine çıkarın. Sonra `chrome://ext
 A Chrome extension that remembers where you stopped watching a YouTube video and resumes from there next time.
 
 > **Note:** This extension is not an official YouTube or Google product. It is an independent project and is not affiliated with, sponsored by or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.
+
+<p>
+  <a href="../../releases/latest"><img src="docs/download-en.png" height="52" alt="Download the latest version"></a>
+</p>
+
+<p align="center">
+  <img src="docs/toast-en.png" width="780" alt="Resuming from 12:34 notice on the player">
+</p>
+<p align="center">
+  <img src="docs/popup-en.png" width="382" alt="List of saved videos">
+  <img src="docs/settings-en.png" width="382" alt="Settings page">
+</p>
+
+<sub>The videos and the player in the images are examples.</sub>
 
 ### Features
 
